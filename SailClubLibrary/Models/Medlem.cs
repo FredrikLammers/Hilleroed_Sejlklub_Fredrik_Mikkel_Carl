@@ -1,10 +1,11 @@
-﻿using System;
+﻿using SailClubLibrary.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace SailClubLibrary.Models
 {
-    public class Medlem
+    public class Medlem : IMedlem
     {
 
         private int _birthYear;
