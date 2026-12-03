@@ -6,6 +6,9 @@ namespace SailClubLibrary.Models
 {
     public class Medlem
     {
+
+        private int _birthYear;
+
         public Medlem(string name, string tlf, string adress, int birthYear)
         {
             Name = name;
@@ -17,7 +20,11 @@ namespace SailClubLibrary.Models
         public string Name { get; set; }
         public string Tlf { get; set; }
         public string Adress { get; set; }
-        public int BirthYear { get; set; }
+        public int BirthYear 
+        { 
+            get { return _birthYear; } 
+            set { _birthYear = value; }
+        }
 
         public override string ToString()
         {
