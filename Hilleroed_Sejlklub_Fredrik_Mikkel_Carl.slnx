@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ConsoleMenu/ConsoleMenu.csproj" />
+  <Project Path="Hilleroed_Sejlklub_Fredrik_Mikkel_Carl/Hilleroed_Sejlklub_Fredrik_Mikkel_Carl.csproj" />
+  <Project Path="SailClubLibrary/SailClubLibrary.csproj" />
+</Solution>
