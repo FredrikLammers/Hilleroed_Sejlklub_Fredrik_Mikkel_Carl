@@ -43,7 +43,7 @@ namespace SailClubLibrary.Services
 
         }
 
-        public IBoat GetBoatByNo(int no)
+        public IBoat? GetBoatByNo(int no)
         {
             foreach (IBoat b in _boatList)
             {
@@ -60,7 +60,7 @@ namespace SailClubLibrary.Services
             List<IBoat> returnList = new List<IBoat>();
             foreach (IBoat b in _boatList)
             {
-                if (b.BoatType == boatType)
+                if (b.TheBoatType == boatType)
                 {
                     returnList.Add(b);
                 }

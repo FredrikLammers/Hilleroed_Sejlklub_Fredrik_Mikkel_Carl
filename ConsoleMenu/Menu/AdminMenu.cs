@@ -18,10 +18,10 @@ namespace ConsoleMenu.Menu
         private static string ReadChoice(string choices)
         {
             Console.Clear();
-            Console.WriteLine();
+            Console.Write(choices);
             string choice = Console.ReadLine();
             Console.Clear();
-            return choice;
+            return choice.ToLower();
         }
 
         public void ShowAdminMenu()
