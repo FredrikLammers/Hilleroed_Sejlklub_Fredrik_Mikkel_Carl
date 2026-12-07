@@ -1,4 +1,5 @@
-﻿using SailClubLibrary.Interfaces;
+﻿using SailClubLibrary.Data;
+using SailClubLibrary.Interfaces;
 using SailClubLibrary.Models;
 using System;
 using System.Collections.Generic;
@@ -13,7 +14,7 @@ namespace SailClubLibrary.Services
 
         public MemberRepository()
         {
-
+            _members = MockData.MemberData;
         }
 
         public void AddMember(IMember member)

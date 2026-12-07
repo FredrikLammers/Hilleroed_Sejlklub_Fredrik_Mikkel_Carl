@@ -34,7 +34,7 @@ namespace ConsoleMenu.Menu
                     case "1":
                         Console.WriteLine("Valg 1");
                         _memberRepository.PrintAllMembers();
-                        Console.WriteLine();
+                        Console.ReadLine();
                         break;
                     case "2":
                         Console.WriteLine("Valg 2");

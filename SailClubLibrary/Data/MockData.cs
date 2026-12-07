@@ -9,6 +9,11 @@ namespace SailClubLibrary.Data
     public class MockData
     {
         #region Instance fields
+        private static Dictionary<string, IMember> _memberData =
+            new Dictionary<string, IMember>()
+            {
+                {"204578", new Member("Riki", "204578", "kistevej 68", 2004) }
+            };
         private static List<IBoat> _boatData =
             new List<IBoat>()
         {
@@ -16,6 +21,10 @@ namespace SailClubLibrary.Data
 
         };
 
+       public static Dictionary<string, IMember> MemberData
+        {
+            get { return _memberData; }
+        }
        public static List<IBoat> BoatData
        {
             get { return _boatData; }
