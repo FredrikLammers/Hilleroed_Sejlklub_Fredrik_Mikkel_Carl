@@ -10,16 +10,16 @@ namespace SailClubLibrary.Models
 
         private int _birthYear;
 
-        public Medlem(string name, string tlf, string adress, int birthYear)
+        public Medlem(string name, string mobile, string adress, int birthYear)
         {
             Name = name;
-            Tlf = tlf;
+            Mobile = mobile;
             Adress = adress;
             BirthYear = birthYear;
         }
 
         public string Name { get; set; }
-        public string Tlf { get; set; }
+        public string Mobile { get; set; }
         public string Adress { get; set; }
         public int BirthYear 
         { 
@@ -29,7 +29,7 @@ namespace SailClubLibrary.Models
 
         public override string ToString()
         {
-            return $"Name: {Name} Tlf: {Tlf} Adress: {Adress} BirthYear: {BirthYear}";
+            return $"Name: {Name} Tlf: {Mobile} Adress: {Adress} BirthYear: {BirthYear}";
         }
     }
 }
