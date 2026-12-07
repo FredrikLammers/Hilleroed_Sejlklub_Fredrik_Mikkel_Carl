@@ -5,12 +5,12 @@ using System.Text;
 
 namespace SailClubLibrary.Models
 {
-    public class Medlem : IMedlem
+    public class Member : IMember
     {
 
         private int _birthYear;
 
-        public Medlem(string name, string mobile, string adress, int birthYear)
+        public Member(string name, string mobile, string adress, int birthYear)
         {
             Name = name;
             Mobile = mobile;

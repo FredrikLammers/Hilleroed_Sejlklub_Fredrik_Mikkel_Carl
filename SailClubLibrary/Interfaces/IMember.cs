@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SailClubLibrary.Interfaces
 {
-    public interface IMedlem
+    public interface IMember
     {
         string Name { get; set; }
         string Mobile { get; set; }
