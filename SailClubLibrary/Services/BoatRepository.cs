@@ -3,6 +3,7 @@ using SailClubLibrary.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using SailClubLibrary.Data;
 
 namespace SailClubLibrary.Services
 {
@@ -16,7 +17,7 @@ namespace SailClubLibrary.Services
         #region Constructor
         public BoatRepository()
         {
-            
+            _boatList = MockData.BoatData;
         }
         #endregion
 
@@ -27,7 +28,7 @@ namespace SailClubLibrary.Services
         #region Method
         public void AddBoat(IBoat boat)
         {
-            if (GetBoatByNo(boat.No) == null)
+            if (boat.No == null)
             {
                 _boatList.Add(boat);
             }
@@ -103,10 +104,10 @@ namespace SailClubLibrary.Services
 
         }
 
+
+
+
         #endregion
-
-
-
 
     }
 }

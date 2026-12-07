@@ -41,7 +41,7 @@ namespace SailClubLibrary.Services
             {
                 return _event[dato];
             }
-            return
+            return null;
         }
 
 
@@ -55,10 +55,7 @@ namespace SailClubLibrary.Services
             List<IEvent> retrunlist = new List<IEvent>();
             foreach(IEvent c in _event.Values)
             {
-                if (c.e == true)
-                {
-                    retrunlist.Add(c);
-                }
+                retrunlist.Add(c);
             }
             return retrunlist;
         }

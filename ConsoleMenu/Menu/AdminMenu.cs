@@ -10,7 +10,7 @@ namespace ConsoleMenu.Menu
     public class AdminMenu
     {
 
-        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\tQ. Afslut\n\nIndtast valg:";
+        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Book en båd\n\tQ. Afslut\n\nIndtast valg:";
 
         private BoatRepository _boatRepository = new BoatRepository();
 
@@ -54,7 +54,7 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine("Valg 5");
                         Console.WriteLine("Indsæt bådens navn");
                         string bName = Console.ReadLine();
-                        Console.WriteLine("Indsæt bådens type: 1. Motorbåd  2. Sejlbåd  ellers Jolle");
+                        Console.WriteLine("Indsæt bådens type:  1. Motorbåd      2. Sejlbåd      3. Jolle");
                         int btype = int.Parse(Console.ReadLine());
                         BoatType theBoatType;
                         if (btype == 1)
@@ -96,7 +96,7 @@ namespace ConsoleMenu.Menu
 
 
                 }
-
+                theChoice = ReadChoice(mainMenuChoices);
 
 
             }

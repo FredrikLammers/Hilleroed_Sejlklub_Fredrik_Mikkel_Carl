@@ -9,14 +9,14 @@ namespace SailClubLibrary.Data
     public class MockData
     {
         #region Instance fields
-        private static Dictionary<string, IBoat> _boatData =
-            new Directory<string, IBoat>()
+        private static List<IBoat> _boatData =
+            new List<IBoat>()
         {
-            {"121212", new Boat("hyyge båd","1123222",1990,150,40,50,"nagasagi") }
+            {new Boat("hyyge båd","1123222",1990,150,40,50,12,"Motor er fin","I haven",BoatType.MOTORBÅD) }
 
         };
 
-       public static Dictionary<string, IBoat> BoatData
+       public static List<IBoat> BoatData
        {
             get { return _boatData; }
        }
@@ -26,3 +26,4 @@ namespace SailClubLibrary.Data
     }
 
 }
+    #endregion
