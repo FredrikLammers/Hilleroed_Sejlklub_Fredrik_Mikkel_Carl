@@ -9,14 +9,22 @@ namespace SailClubLibrary.Services
 {
     public class MemberRepository : IMemberRepository
     {
+        #region Instance Fields
         private Dictionary<string, IMember> _members;
-        public int Count { get; set; }
+        #endregion
 
+        #region Properties
+        public int Count { get; set; }
+        #endregion
+
+        #region Construktor
         public MemberRepository()
         {
             _members = MockData.MemberData;
         }
+        #endregion
 
+        #region Methods
         public void AddMember(IMember member)
         {
             if(GetMemberByMobile(member.Mobile) == null)
@@ -50,5 +58,7 @@ namespace SailClubLibrary.Services
                 Console.WriteLine();
             }
         }
+        #endregion
+
     }
 }

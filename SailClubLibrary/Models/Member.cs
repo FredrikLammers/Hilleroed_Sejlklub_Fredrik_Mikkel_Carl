@@ -7,9 +7,11 @@ namespace SailClubLibrary.Models
 {
     public class Member : IMember
     {
-
+        #region Instance Fields
         private int _birthYear;
+        #endregion
 
+        #region Construktor
         public Member(string name, string mobile, string adress, int birthYear)
         {
             Name = name;
@@ -17,7 +19,9 @@ namespace SailClubLibrary.Models
             Adress = adress;
             BirthYear = birthYear;
         }
+        #endregion
 
+        #region Properties
         public string Name { get; set; }
         public string Mobile { get; set; }
         public string Adress { get; set; }
@@ -26,10 +30,13 @@ namespace SailClubLibrary.Models
             get { return _birthYear; } 
             set { _birthYear = value; }
         }
+        #endregion
 
+        #region Methods
         public override string ToString()
         {
             return $"Name: {Name} Tlf: {Mobile} Adress: {Adress} BirthYear: {BirthYear}";
         }
+        #endregion
     }
 }
