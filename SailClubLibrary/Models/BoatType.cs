@@ -4,7 +4,8 @@ using System.Text;
 
 namespace SailClubLibrary.Models
 {
-    public class Fredrik
+    public enum BoatType
     {
+        MOTORBÅD, SEJLBÅD, JOLLE
     }
 }

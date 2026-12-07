@@ -4,10 +4,10 @@ using System.Text;
 
 namespace SailClubLibrary.Interfaces
 {
-    public interface IMedlem
+    public interface IMember
     {
         string Name { get; set; }
-        string Tlf { get; set; }
+        string Mobile { get; set; }
         string Adress { get; set; }
         int BirthYear { get; set; }
 
