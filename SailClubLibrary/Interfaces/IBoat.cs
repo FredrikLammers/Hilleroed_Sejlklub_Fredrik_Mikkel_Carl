@@ -11,13 +11,14 @@ namespace SailClubLibrary.Interfaces
         string Name { get; set; }
         string Model { get; set; }
         int BuildYear { get; set; }
-        int Hight { get; set; }
-        int Length { get; set; }
-        int Wide { get; set; }
+        double Hight { get; set; }
+        double Length { get; set; }
+        double Wide { get; set; }
+        double Weight { get; set; }
         string MotorDescription { get; set; }
         int No { get; }
         string Status { get; set; }
-        BoatType BoatType { get; set; }
+        BoatType TheBoatType { get; set; }
         #endregion
 
         #region Method
