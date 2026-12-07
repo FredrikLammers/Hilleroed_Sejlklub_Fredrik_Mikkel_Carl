@@ -11,10 +11,10 @@ namespace SailClubLibrary.Services
         private Dictionary<string, IMember> _members;
         public int Count { get; set; }
 
-        //public MemberRepository()
-        //{
+        public MemberRepository()
+        {
 
-        //}
+        }
 
         public void AddMember(IMember member)
         {

@@ -13,7 +13,7 @@ namespace ConsoleMenu.Menu
         private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\tQ. Afslut\n\nIndtast valg:";
 
         private BoatRepository _boatRepository = new BoatRepository();
-
+        private MemberRepository _memberRepository = new MemberRepository();
 
         private static string ReadChoice(string choices)
         {
@@ -33,8 +33,8 @@ namespace ConsoleMenu.Menu
                 {
                     case "1":
                         Console.WriteLine("Valg 1");
-                        
-
+                        _memberRepository.PrintAllMembers();
+                        Console.WriteLine();
                         break;
                     case "2":
                         Console.WriteLine("Valg 2");
@@ -48,7 +48,16 @@ namespace ConsoleMenu.Menu
                         break;
                     case "4":
                         Console.WriteLine("Valg 4");
-
+                        Console.WriteLine("Indlæs navn:");
+                        string mNavn = Console.ReadLine();
+                        Console.WriteLine("Indlæs mobil nr:");
+                        string mMobil = Console.ReadLine();
+                        Console.WriteLine("Indlæs adresse:");
+                        string mAdresse = Console.ReadLine();
+                        Console.WriteLine("Indlæs Fødsel År");
+                        int mFødselsÅr = int.Parse(Console.ReadLine());
+                        IMember newMember = new Member(mNavn, mMobil, mAdresse, mFødselsÅr);
+                        _memberRepository.AddMember(newMember);
                         break;
                     case "5":
                         Console.WriteLine("Valg 5");
