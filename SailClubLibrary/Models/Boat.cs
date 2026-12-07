@@ -9,7 +9,7 @@ namespace SailClubLibrary.Models
 {
     public class Boat : IBoat
     {
-
+        
         #region Instance Field
         private int _no;
         private static int _counter = 0;
@@ -17,7 +17,7 @@ namespace SailClubLibrary.Models
         #endregion
 
         #region Constructor
-        public Boat(string name, string model,int buildYear, int hight, int lenght, int wide, string motorDescription,string status)
+        public Boat(string name, string model,int buildYear, double hight, double lenght, double wide, double weight, string motorDescription,string status,BoatType boatType)
         {
             Name = name;
             Model = model;
@@ -27,6 +27,8 @@ namespace SailClubLibrary.Models
             Wide = wide;
             MotorDescription = motorDescription;
             Status = status;
+            Weight = weight;
+            TheBoatType = boatType;
 
             No = _counter++;
         }
@@ -36,9 +38,10 @@ namespace SailClubLibrary.Models
         public string Name { get; set; }
         public string Model { get; set; }
         public int BuildYear { get; set; }
-        public int Hight { get; set; }
-        public int Length { get; set; }
-        public int Wide { get; set; }
+        public double Hight { get; set; }
+        public double Length { get; set; }
+        public double Wide { get; set; }
+        public double Weight { get; set; }
         public string MotorDescription { get; set; }
         public int No
         {
@@ -46,7 +49,7 @@ namespace SailClubLibrary.Models
             set { _no = value; }
         }
         public string Status { get; set; }
-        public BoatType BoatType { get; set; }
+        public BoatType TheBoatType { get; set; }
 
         #endregion
 
