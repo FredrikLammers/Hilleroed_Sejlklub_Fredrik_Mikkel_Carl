@@ -12,7 +12,8 @@ namespace SailClubLibrary.Data
         private static Dictionary<string, IMember> _memberData =
             new Dictionary<string, IMember>()
             {
-                {"204578", new Member("Riki", "204578", "kistevej 68", 2004) }
+                {"204578", new Member("Riki", "204578", "kistevej 68", 2004) },
+                {"200000", new Committee("mikmik", "200000", "Brandsbjergvej 68", 2004, true) }
             };
         private static List<IBoat> _boatData =
             new List<IBoat>()
