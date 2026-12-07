@@ -17,7 +17,7 @@ namespace SailClubLibrary.Models
         #endregion
 
         #region Constructor
-        public Boat(string name, string model,int buildYear, int hight, int lenght, int wide, string motorDescription)
+        public Boat(string name, string model,int buildYear, int hight, int lenght, int wide, string motorDescription,string status)
         {
             Name = name;
             Model = model;
@@ -26,6 +26,7 @@ namespace SailClubLibrary.Models
             Length = lenght;
             Wide = wide;
             MotorDescription = motorDescription;
+            Status = status;
 
             No = _counter++;
         }
@@ -44,14 +45,17 @@ namespace SailClubLibrary.Models
             get { return _no; }
             set { _no = value; }
         }
+        public string Status { get; set; }
+        public BoatType BoatType { get; set; }
 
         #endregion
 
+        #region Method
         public string ToString()
         {
             return $"Number: {No} | Name: {Name} | Model: {Model} | Build year: {BuildYear} | Hight: {Hight} | Length {Length} | Wide: {Wide} | Motor decription: {MotorDescription}";
         }
-
+        #endregion
 
     }
 }
