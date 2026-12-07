@@ -16,10 +16,10 @@ namespace SailClubLibrary.Data
 
         };
 
-       public static List<IBoat> BoatData
-       {
-            get { return _boatData; }
-       }
+        public static List<IBoat> BoatData
+        {
+             get { return _boatData; }
+        }
 
 
  

@@ -87,6 +87,7 @@ namespace SailClubLibrary.Services
             Console.WriteLine("---------- Hillerød Sejlklubs Både ----------");
             PrintBoatByType("Motorbåde",BoatType.MOTORBÅD);
             PrintBoatByType("Sejlbøde", BoatType.SEJLBÅD);
+            PrintBoatByType("Jolle", BoatType.JOLLE);
             Console.WriteLine("---------------------------------------------");
         }
 
@@ -94,7 +95,7 @@ namespace SailClubLibrary.Services
         {
             List<IBoat> list = ListOfChoosenBoatType(boatType);
             Console.WriteLine();
-            Console.WriteLine($"type");
+            Console.WriteLine($"{type}");
             Console.WriteLine();
             foreach (IBoat b in list)
             {
