@@ -26,6 +26,12 @@ namespace SailClubLibrary.Data
             get { return _boatData; }
        }
 
+        public static Dictionary<string,IMember> MemberData
+        {
+            get { return _memberData; }
+        }
+        
+
 
  
     }
