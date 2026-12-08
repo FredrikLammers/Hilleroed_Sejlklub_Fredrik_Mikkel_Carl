@@ -10,7 +10,7 @@ namespace ConsoleMenu.Menu
     public class AdminMenu
     {
 
-        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Book en båd\n\tQ. Afslut\n\nIndtast valg:";
+        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Slet et medlem\n\t8. Book en båd \n\tQ. Afslut\n\nIndtast valg:";
 
         private BoatRepository _boatRepository = new BoatRepository();
         private MemberRepository _memberRepository = new MemberRepository();
@@ -34,7 +34,7 @@ namespace ConsoleMenu.Menu
                     case "1":
                         Console.WriteLine("Valg 1");
                         _memberRepository.PrintAllMembers();
-                        Console.WriteLine();
+                        Console.ReadLine();
                         break;
                     case "2":
                         Console.WriteLine("Valg 2");
@@ -56,8 +56,19 @@ namespace ConsoleMenu.Menu
                         string mAdresse = Console.ReadLine();
                         Console.WriteLine("Indlæs Fødsel År");
                         int mFødselsÅr = int.Parse(Console.ReadLine());
-                        IMember newMember = new Member(mNavn, mMobil, mAdresse, mFødselsÅr);
-                        _memberRepository.AddMember(newMember);
+                        Console.WriteLine("er du en del a bestyrelsen y/n");
+                        string mCommittee = Console.ReadLine().ToLower();
+                        bool mIsCommittee = (mCommittee[0] == 'y') ? true : false;
+                        if (mIsCommittee == true)
+                        {
+                            IMember newMember = new Committee(mNavn, mMobil, mAdresse, mFødselsÅr, mIsCommittee);
+                            _memberRepository.AddMember(newMember);
+                        }
+                        else
+                        {
+                            IMember newMember = new Member(mNavn, mMobil, mAdresse, mFødselsÅr);
+                            _memberRepository.AddMember(newMember);
+                        }
                         break;
                     case "5":
                         Console.WriteLine("Valg 5");
@@ -100,7 +111,16 @@ namespace ConsoleMenu.Menu
 
 
                         break;
+                    case "7":
+                        Console.WriteLine("Valg 7");
+                        Console.WriteLine("Indsæt medlems Mobil Nr");
+                        string rMobil = Console.ReadLine().ToLower();
+                        _memberRepository.RemoveMember(rMobil);
+                        Console.WriteLine();
+                        Console.WriteLine("Medlem blev slettet");
+                        Console.ReadLine();
 
+                        break;
 
 
 
