@@ -10,7 +10,7 @@ namespace ConsoleMenu.Menu
     public class AdminMenu
     {
 
-        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Opret et bestyrelsesmedlem\n\t8. Book en båd \n\tQ. Afslut\n\nIndtast valg:";
+        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Slet et medlem\n\t8. Book en båd \n\tQ. Afslut\n\nIndtast valg:";
 
         private BoatRepository _boatRepository = new BoatRepository();
         private MemberRepository _memberRepository = new MemberRepository();
@@ -111,7 +111,16 @@ namespace ConsoleMenu.Menu
 
 
                         break;
+                    case "7":
+                        Console.WriteLine("Valg 7");
+                        Console.WriteLine("Indsæt medlems Mobil Nr");
+                        string rMobil = Console.ReadLine().ToLower();
+                        _memberRepository.RemoveMember(rMobil);
+                        Console.WriteLine();
+                        Console.WriteLine("Medlem blev slettet");
+                        Console.ReadLine();
 
+                        break;
 
 
 
