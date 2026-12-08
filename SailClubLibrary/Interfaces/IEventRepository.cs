@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SailClubLibrary.Interfaces
 {
-    public interface IEvenetRepository
+    public interface IEventRepository
     {
         int Count { get;  }
         List<IEvent> GetAll();
@@ -13,7 +13,7 @@ namespace SailClubLibrary.Interfaces
         void ReMoveEveent(string Dato);
         void PrintAllEvnt();
         List<IEvent> FindAllEvents();
-        public List<IEvent> DeltagerTilEvent();
+        public List<IEvent> DeltagerTilEvent(string Deltager);
 
     }
 }
