@@ -48,20 +48,39 @@ namespace ConsoleMenu.Menu
                         break;
                     case "4":
                         Console.WriteLine("Valg 4");
-                        Console.WriteLine("Indlæs navn:");
+                        Console.WriteLine("Indsæt navn:");
                         string mNavn = Console.ReadLine();
-                        Console.WriteLine("Indlæs mobil nr:");
+                        Console.WriteLine("Indsæt mobil nr:");
                         string mMobil = Console.ReadLine();
-                        Console.WriteLine("Indlæs adresse:");
+                        Console.WriteLine("Indsæt adresse:");
                         string mAdresse = Console.ReadLine();
-                        Console.WriteLine("Indlæs Fødsel År");
+                        Console.WriteLine("Indsæt Fødsel År");
                         int mFødselsÅr = int.Parse(Console.ReadLine());
                         Console.WriteLine("er du en del a bestyrelsen y/n");
                         string mCommittee = Console.ReadLine().ToLower();
                         bool mIsCommittee = (mCommittee[0] == 'y') ? true : false;
                         if (mIsCommittee == true)
                         {
-                            IMember newMember = new Committee(mNavn, mMobil, mAdresse, mFødselsÅr, mIsCommittee);
+                            Console.WriteLine("indsæt bestyrelsens rolle: 1.Formand  2.Næstformand  3.Kasserer  4.Sekretær");
+                            int cType = int.Parse(Console.ReadLine());
+                            CommitteeRole roleType;
+                            if(cType == 1)
+                            {
+                                roleType = CommitteeRole.Formand;
+                            }
+                            else if(cType == 2)
+                            {
+                                roleType = CommitteeRole.Næstformand;
+                            }
+                            else if (cType == 3)
+                            {
+                                roleType = CommitteeRole.Kasserer;
+                            }
+                            else
+                            {
+                                roleType = CommitteeRole.Sekretær;
+                            }
+                            IMember newMember = new Committee(mNavn, mMobil, mAdresse, mFødselsÅr, mIsCommittee, roleType);
                             _memberRepository.AddMember(newMember);
                         }
                         else
@@ -113,7 +132,10 @@ namespace ConsoleMenu.Menu
                         break;
                     case "7":
                         Console.WriteLine("Valg 7");
-                        Console.WriteLine("Indsæt medlems Mobil Nr");
+                        Console.WriteLine("---Visning-af-medlemmer---");
+                        _memberRepository.PrintAllMembers();
+                        Console.WriteLine("--------------------------");
+                        Console.WriteLine("Indtast medlemmets Tlf.Nr for at slette dem");
                         string rMobil = Console.ReadLine().ToLower();
                         _memberRepository.RemoveMember(rMobil);
                         Console.WriteLine();

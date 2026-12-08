@@ -7,14 +7,16 @@ namespace SailClubLibrary.Models
     public class Committee : Member
     {
         public bool IsCommittee { get; set; }
-        public Committee(string name, string mobile, string adress, int birthYear, bool isCommittee):base(name, mobile, adress, birthYear)
+        public CommitteeRole RoleType { get; set; }
+        public Committee(string name, string mobile, string adress, int birthYear, bool isCommittee, CommitteeRole roleType):base(name, mobile, adress, birthYear)
         {
             IsCommittee = isCommittee;
+            RoleType = roleType;
         }
 
         public override string ToString()
         {
-            return base.ToString() + " Committee member.";
+            return base.ToString() + $" - bestyrelse med Rollen: {RoleType},";
         }
     }
 }
