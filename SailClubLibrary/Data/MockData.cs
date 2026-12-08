@@ -18,15 +18,16 @@ namespace SailClubLibrary.Data
         private static List<IBoat> _boatData =
             new List<IBoat>()
             {
-            {new Boat("hygge båd","1123222",1990,150,40,50,12,"Motor er fin","I haven",BoatType.MOTORBÅD) },
-            {new Boat("Titanic","Model 1",1995,180,400,500,120,"5 Motor","I havet",BoatType.MOTORBÅD)  }
+            {new LaserJolle("hygge båd","1123222",1990,150,40,50,12,"I haven",BoatType.LASERJOLLE) },
+            {new MotorBoat("Titanic","Model 1",1995,180,400,500,120,"I havet",BoatType.MOTORBÅDE,"5 Motor","Benzin")  }
             };
 
-       
+
 
 
         #endregion
 
+        #region Properties
         public static List<IBoat> BoatData
        {
             get { return _boatData; }
@@ -36,10 +37,10 @@ namespace SailClubLibrary.Data
         {
             get { return _memberData; }
         }
-        
 
 
- 
+
+        #endregion
     }
 
 }

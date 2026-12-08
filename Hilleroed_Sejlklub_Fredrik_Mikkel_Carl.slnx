@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="ConsoleMenu/ConsoleMenu.csproj" />
+  <Project Path="FredrikConsoleTest/FredrikConsoleTest.csproj" Id="04760efc-010c-4ea7-b272-4b2f7284b4b1" />
   <Project Path="Hilleroed_Sejlklub_Fredrik_Mikkel_Carl/Hilleroed_Sejlklub_Fredrik_Mikkel_Carl.csproj" />
   <Project Path="SailClubLibrary/SailClubLibrary.csproj" />
 </Solution>

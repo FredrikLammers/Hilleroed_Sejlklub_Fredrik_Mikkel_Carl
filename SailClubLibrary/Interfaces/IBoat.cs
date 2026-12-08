@@ -15,14 +15,14 @@ namespace SailClubLibrary.Interfaces
         double Length { get; set; }
         double Wide { get; set; }
         double Weight { get; set; }
-        string MotorDescription { get; set; }
         int No { get; }
         string Status { get; set; }
         BoatType TheBoatType { get; set; }
+        
         #endregion
 
         #region Method
-        string ToString();
+        abstract string ToString();
         #endregion
 
     }
