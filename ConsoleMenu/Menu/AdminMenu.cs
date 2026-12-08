@@ -56,8 +56,19 @@ namespace ConsoleMenu.Menu
                         string mAdresse = Console.ReadLine();
                         Console.WriteLine("Indlæs Fødsel År");
                         int mFødselsÅr = int.Parse(Console.ReadLine());
-                        IMember newMember = new Member(mNavn, mMobil, mAdresse, mFødselsÅr);
-                        _memberRepository.AddMember(newMember);
+                        Console.WriteLine("er du en del a bestyrelsen y/n");
+                        string mCommittee = Console.ReadLine().ToLower();
+                        bool mIsCommittee = (mCommittee[0] == 'y') ? true : false;
+                        if (mIsCommittee == true)
+                        {
+                            IMember newMember = new Committee(mNavn, mMobil, mAdresse, mFødselsÅr, mIsCommittee);
+                            _memberRepository.AddMember(newMember);
+                        }
+                        else
+                        {
+                            IMember newMember = new Member(mNavn, mMobil, mAdresse, mFødselsÅr);
+                            _memberRepository.AddMember(newMember);
+                        }
                         break;
                     case "5":
                         Console.WriteLine("Valg 5");
