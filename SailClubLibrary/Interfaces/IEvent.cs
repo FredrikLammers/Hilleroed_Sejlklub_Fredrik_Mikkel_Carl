@@ -6,13 +6,11 @@ namespace SailClubLibrary.Interfaces
 {
     public interface IEvent
     {
-        string Dato { get; set; }
-        int Dettagende { get; set; }
+        string Date { get; set; }
+        int Deltager { get; set; }
         string Beskrivelse { get; set; }
 
         string ToString();
-
-
 
     }
 }

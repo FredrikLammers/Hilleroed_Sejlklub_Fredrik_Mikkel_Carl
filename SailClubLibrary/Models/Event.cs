@@ -6,7 +6,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace SailClubLibrary.Models
 {
-    public class Event : IEventRepository
+    public class Event : IEvent
     {
         private int _deltager;
 
@@ -24,45 +24,8 @@ namespace SailClubLibrary.Models
             set { _deltager = value; }
         }
 
-        public string Beskrivelse { get; set; }
-
-        public int Count => throw new NotImplementedException();
-
-        public void AddEvent(IEvent events)
-        {
-            throw new NotImplementedException();
-        }
-
-        public List<IEvent> DeltagerTilEvent()
-        {
-            throw new NotImplementedException();
-        }
-
-        public List<IEvent> FindAllEvents()
-        {
-            throw new NotImplementedException();
-        }
-
-        public List<IEvent> GetAll()
-        {
-            throw new NotImplementedException();
-        }
-
-        public IEvent GetEventByDato(string dato)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void PrintAllEvnt()
-        {
-            throw new NotImplementedException();
-        }
-
-        public void ReMoveEveent(string Dato)
-        {
-            throw new NotImplementedException();
-        }
-
+        public string Beskrivelse { get; set; } 
+       
         public override string ToString()
         {
             return $"Dato: {Date}, deltagerne {Deltager}, Beskrivele {Beskrivelse} ";

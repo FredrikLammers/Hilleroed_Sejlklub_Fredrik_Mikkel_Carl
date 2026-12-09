@@ -13,27 +13,21 @@ namespace SailClubLibrary.Data
         {
             Dictionary<string, string> eventData = new Dictionary<string, string>();
             eventData.Add("julemidda"," d. 12 maj aften");
-            eventData.Add("Forkost", "d. 16 okt");
-            eventData.Add("Poul følsedag", "d. 20 april");
+            eventData.Add("påske frokost", "d. 16 okt");
+            eventData.Add("Pouls følsedag", "d. 20 april");
 
-            
             Console.WriteLine("--- Alle Events ---");
-            foreach (var evtD in EventDictionary) 
+            foreach (var evtD in eventData) 
             {
-                Console.WriteLine($"{evtD}:");
+               if(evtD.Key == "julemidda" )
+               {
+                    Console.WriteLine(evtD.Value);
+               }
+               else
+               {
+                    Console.WriteLine(eventData.Keys);
+               }
             }
-            if (EventDictionary.Containskey("koncert"))
-            {
-                Console.WriteLine();
-            }
-
         }
-
-      
-         
-
-
-
-
     }
 }

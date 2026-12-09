@@ -19,9 +19,9 @@ namespace SailClubLibrary.Services
 
         public void AddEvent(IEvent events)
         {
-            if(GetEventByDato(events.Dato) == null)
+            if(GetEventByDato(events.Date) == null)
             {
-                _event.Add(events.Dato, events);
+                _event.Add(events.Date, events);
             }
         }
 
@@ -43,7 +43,6 @@ namespace SailClubLibrary.Services
             }
             return null;
         }
-
 
         public List<IEvent> DeltagerTilEvent()
         {
@@ -82,4 +81,3 @@ namespace SailClubLibrary.Services
         }
     }
 }
-
