@@ -94,9 +94,9 @@ namespace ConsoleMenu.Menu
                         break;
                     case "5":
                         Console.WriteLine("Valg 5");
-                        Console.WriteLine("Indsæt bådens navn");
-                        string bName = Console.ReadLine();
-                        Console.WriteLine("Indsæt bådens type:  1. Motorbåd      2. Laser-jolle     3. Feva  4. Optimistjolle     5. Wayfarer");
+Console.WriteLine("Indsæt bådens navn");
+string bName = Console.ReadLine();
+Console.WriteLine("Indsæt bådens type:  1. Motorbåd      2. Laser-jolle     3. Feva  4. Optimistjolle     5. Wayfarer");
 int btype = int.Parse(Console.ReadLine());
 Console.WriteLine("Indsæt bådens model");
 string bModel = Console.ReadLine();
@@ -140,28 +140,28 @@ if (btype == 2)
 if (btype == 3)
 {
 
-    theBoatType = BoatType.FEVA;
-    Console.WriteLine("Indsæt bådens sejlnummer");
-    int sailNo = int.Parse(Console.ReadLine());
-    IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType,sailNo);
-    _boatRepository.AddBoat(newBoat);
-}
-if (btype == 4)
-{
-    theBoatType = BoatType.OPTIMISTJOLLE;
-    Console.WriteLine("Indsæt bådens sejlnummer");
-    int sailNo = int.Parse(Console.ReadLine());
-    IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType,sailNo);
-    _boatRepository.AddBoat(newBoat);
-}
-if (btype == 5)
-{
-    theBoatType = BoatType.WAYFARER;
-    Console.WriteLine("Indsæt bådens sejlnummer");
-    int sailNo = int.Parse(Console.ReadLine());
-    IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType,sailNo);
-    _boatRepository.AddBoat(newBoat);
-}
+                            theBoatType = BoatType.FEVA;
+                            Console.WriteLine("Indsæt bådens sejlnummer");
+                            int sailNo = int.Parse(Console.ReadLine());
+                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType, sailNo);
+                            _boatRepository.AddBoat(newBoat);
+                        }
+                        if (btype == 4)
+                        {
+                            theBoatType = BoatType.OPTIMISTJOLLE;
+                            Console.WriteLine("Indsæt bådens sejlnummer");
+                            int sailNo = int.Parse(Console.ReadLine());
+                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType, sailNo);
+                            _boatRepository.AddBoat(newBoat);
+                        }
+                        if (btype == 5)
+                        {
+                            theBoatType = BoatType.WAYFARER;
+                            Console.WriteLine("Indsæt bådens sejlnummer");
+                            int sailNo = int.Parse(Console.ReadLine());
+                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType, sailNo);
+                            _boatRepository.AddBoat(newBoat);
+                        }
 
                             break;
                     case "6":
