@@ -26,26 +26,24 @@ namespace SailClubLibrary.Data
             {new MotorBoat("Titanic","Model 1",1995,180,400,500,120,"I havet",BoatType.RIB,"5 Motor","Benzin")  }
             };
 
-
+       
 
 
         #endregion
 
         #region Properties
         public static List<IBoat> BoatData
-       {
+        {
             get { return _boatData; }
-       }
+        }
 
         public static Dictionary<string,IMember> MemberData
         {
             get { return _memberData; }
         }
+        
 
 
-
-        #endregion
+ 
     }
-
 }
-    

@@ -6,7 +6,7 @@ using System.Text;
 
 namespace SailClubLibrary.Services
 {
-    public class EventRepository : IEvenetRepository
+    public class EventRepository : IEventRepository
     {
         private Dictionary<string, IEvent> _event;
 
@@ -19,9 +19,9 @@ namespace SailClubLibrary.Services
 
         public void AddEvent(IEvent events)
         {
-            if(GetEventByDato(events.Dato) == null)
+            if(GetEventByDato(events.Date) == null)
             {
-                _event.Add(events.Dato, events);
+                _event.Add(events.Date, events);
             }
         }
 
@@ -44,7 +44,6 @@ namespace SailClubLibrary.Services
             return null;
         }
 
-
         public List<IEvent> DeltagerTilEvent()
         {
             throw new NotImplementedException();
@@ -64,7 +63,7 @@ namespace SailClubLibrary.Services
         {
             foreach (Event x in _event.Values)
             {
-                Console.WriteLine($"{x.Dettagende}, {x.Beskrivelse}, {x.Dato}");
+                Console.WriteLine($"{x.Deltager}, {x.Beskrivelse}, {x.Date}");
             }
         }
 
@@ -76,7 +75,9 @@ namespace SailClubLibrary.Services
            }
         }
 
-        
+        public List<IEvent> DeltagerTilEvent(string Deltager)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
-
