@@ -54,10 +54,12 @@ namespace SailClubLibrary.Services
         {
             foreach(IMember m in _members.Values)
             {
+                Console.WriteLine();
                 Console.WriteLine(m.ToString());
             }
         }
 
+        
         #endregion
 
     }
