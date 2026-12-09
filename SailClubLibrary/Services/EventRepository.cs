@@ -8,7 +8,7 @@ namespace SailClubLibrary.Services
 {
     public class EventRepository : IEventRepository
     {
-        private Dictionary<string, IEvent> _event;
+        private Dictionary<string, IEvent> _events;
 
         public EventRepository()
         {
@@ -21,14 +21,14 @@ namespace SailClubLibrary.Services
         {
             if(GetEventByDato(events.Date) == null)
             {
-                _event.Add(events.Date, events);
+                _events.Add(events.Date, events);
             }
         }
 
         public List<IEvent> GetAll()
         {
             List<IEvent> get_List = new List<IEvent>();
-            foreach (IEvent x in _event.Values)
+            foreach (IEvent x in _events.Values)
             {
                 get_List.Add(x);
             }
@@ -37,47 +37,38 @@ namespace SailClubLibrary.Services
 
         public IEvent GetEventByDato(string dato)
         {
-            if (_event.ContainsKey(dato))
+            if (_events.ContainsKey(dato))
             {
-                return _event[dato];
+                return _events[dato];
             }
             return null;
-        }
-
-        public List<IEvent> DeltagerTilEvent()
-        {
-            throw new NotImplementedException();
         }
 
         public List<IEvent> FindAllEvents()
         {
             List<IEvent> retrunlist = new List<IEvent>();
-            foreach(IEvent c in _event.Values)
+            foreach(IEvent c in _events.Values)
             {
                 retrunlist.Add(c);
             }
             return retrunlist;
         }
 
-        public void PrintAllEvnt()
+        public void PrintAllEvent()
         {
-            foreach (Event x in _event.Values)
+            foreach (IEvent x in _events.Values)
             {
-                Console.WriteLine($"{x.Deltager}, {x.Beskrivelse}, {x.Date}");
+                Console.WriteLine(x.ToString());
             }
         }
 
-        public void ReMoveEveent(string Dato)
+        public void RemoveEvent(string Dato)
         {
-           if (_event.ContainsKey(Dato))
+           if (_events.ContainsKey(Dato))
            {
-                _event.Remove(Dato);
+                _events.Remove(Dato);
            }
         }
 
-        public List<IEvent> DeltagerTilEvent(string Deltager)
-        {
-            throw new NotImplementedException();
-        }
     }
 }

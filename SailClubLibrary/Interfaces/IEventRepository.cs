@@ -10,10 +10,8 @@ namespace SailClubLibrary.Interfaces
         List<IEvent> GetAll();
         void AddEvent(IEvent events);
         IEvent GetEventByDato(string dato);
-        void ReMoveEveent(string Dato);
-        void PrintAllEvnt();
+        void RemoveEvent(string Dato);
+        void PrintAllEvent();
         List<IEvent> FindAllEvents();
-        public List<IEvent> DeltagerTilEvent(string Deltager);
-
     }
 }
