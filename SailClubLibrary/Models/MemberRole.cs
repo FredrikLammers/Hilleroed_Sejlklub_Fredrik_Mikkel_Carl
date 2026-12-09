@@ -4,8 +4,8 @@ using System.Text;
 
 namespace SailClubLibrary.Models
 {
-    public enum CommitteeRole
+    public enum MemberRole
     {
-        Formand, Næstformand, Kasserer, Sekretær
+        Formand, Næstformand, Kasserer, Sekretær, Member
     }
 }
