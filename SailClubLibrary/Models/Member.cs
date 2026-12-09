@@ -12,12 +12,13 @@ namespace SailClubLibrary.Models
         #endregion
 
         #region Construktor
-        public Member(string name, string mobile, string adress, int birthYear)
+        public Member(string name, string mobile, string adress, int birthYear, MemberRole roleType)
         {
             Name = name;
             Mobile = mobile;
             Adress = adress;
             BirthYear = birthYear;
+            RoleType = roleType;
         }
         #endregion
 
@@ -30,6 +31,7 @@ namespace SailClubLibrary.Models
             get { return _birthYear; } 
             set { _birthYear = value; }
         }
+        public MemberRole RoleType { get; set; }
         #endregion
 
         #region Methods

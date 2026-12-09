@@ -35,7 +35,7 @@ namespace ConsoleMenu.Menu
                 {
                     case "1":
                         Console.WriteLine("Valg 1");
-                        _memberRepository.PrintAllMembers();
+                        _memberRepository.MemberList();
                         Console.ReadLine();
                         break;
                     case "2":
@@ -65,29 +65,30 @@ namespace ConsoleMenu.Menu
                         {
                             Console.WriteLine("indsæt bestyrelsens rolle: 1.Formand  2.Næstformand  3.Kasserer  4.Sekretær");
                             int cType = int.Parse(Console.ReadLine());
-                            CommitteeRole roleType;
+                            MemberRole roleType;
                             if(cType == 1)
                             {
-                                roleType = CommitteeRole.Formand;
+                                roleType = MemberRole.Formand;
                             }
                             else if(cType == 2)
                             {
-                                roleType = CommitteeRole.Næstformand;
+                                roleType = MemberRole.Næstformand;
                             }
                             else if (cType == 3)
                             {
-                                roleType = CommitteeRole.Kasserer;
+                                roleType = MemberRole.Kasserer;
                             }
                             else
                             {
-                                roleType = CommitteeRole.Sekretær;
+                                roleType = MemberRole.Sekretær;
                             }
                             IMember newMember = new Committee(mNavn, mMobil, mAdresse, mFødselsÅr, mIsCommittee, roleType);
                             _memberRepository.AddMember(newMember);
                         }
                         else
                         {
-                            IMember newMember = new Member(mNavn, mMobil, mAdresse, mFødselsÅr);
+                            MemberRole roleType = MemberRole.Member;
+                            IMember newMember = new Member(mNavn, mMobil, mAdresse, mFødselsÅr, roleType);
                             _memberRepository.AddMember(newMember);
                         }
                         break;

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SailClubLibrary.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -12,7 +13,7 @@ namespace SailClubLibrary.Interfaces
         string Adress { get; set; }
         int BirthYear { get; set; }
         #endregion
-
+        MemberRole RoleType { get; set; }
         #region Methods
         string ToString();
         #endregion
