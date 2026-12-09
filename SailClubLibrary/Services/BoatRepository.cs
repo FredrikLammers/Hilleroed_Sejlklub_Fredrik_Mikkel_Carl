@@ -83,15 +83,15 @@ namespace SailClubLibrary.Services
         }
 
 
-        public void BoatMenu()
+        public void BoatOverview()
         {
             Console.WriteLine();
             Console.WriteLine("---------- Hillerød Sejlklubs Både ----------");
-            PrintBoatByType("Motorbåde",BoatType.MOTORBÅDE);
-            PrintBoatByType("Sejlbåde", BoatType.SEJLBÅD);
+            PrintBoatByType("Motorbåde",BoatType.RIB);
             PrintBoatByType("Laser-joller", BoatType.LASERJOLLE);
             PrintBoatByType("Feva", BoatType.FEVA);
             PrintBoatByType("Optimistjolle", BoatType.OPTIMISTJOLLE);
+            PrintBoatByType("Wayfarer", BoatType.WAYFARER);
             Console.WriteLine("---------------------------------------------");
         }
 

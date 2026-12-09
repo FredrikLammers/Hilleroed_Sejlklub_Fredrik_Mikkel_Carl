@@ -13,7 +13,11 @@ namespace SailClubLibrary.Models
         #region Instance Field
         private int _no;
         private static int _counter = 0;
-        
+
+        private List<IBoat> _toBeRepairList;
+
+        private List<IBoat> _fixedBoatList;
+
         #endregion
 
         #region Constructor
@@ -27,6 +31,7 @@ namespace SailClubLibrary.Models
             Length = length;
             Wide = wide;
             Weight = weight;
+            Status = status;
 
             No = ++_counter;
         }

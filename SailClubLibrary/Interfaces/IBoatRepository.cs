@@ -23,7 +23,7 @@ namespace SailClubLibrary.Interfaces
 
         IBoat CurretBoatStatus(int no);
 
-        void BoatMenu();
+        void BoatOverview();
 
         void PrintBoatByType(string type,BoatType boatType);
         #endregion

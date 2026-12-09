@@ -13,7 +13,7 @@ namespace SailClubLibrary.Models
 
         public SailBoat(string name, string model, int buildYear, double hight, double length, double wide, double weight, string status, BoatType boatType, int sailnNo) : base(name, model, buildYear, hight, length, wide, weight, status,boatType)
         {
-            SailNo = ++_counter;
+            SailNo = sailnNo;
             
         }
 

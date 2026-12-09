@@ -22,8 +22,8 @@ namespace SailClubLibrary.Data
         private static List<IBoat> _boatData =
             new List<IBoat>()
             {
-            {new LaserJolle("hygge båd","1123222",1990,150,40,50,12,"I haven",BoatType.LASERJOLLE) },
-            {new MotorBoat("Titanic","Model 1",1995,180,400,500,120,"I havet",BoatType.MOTORBÅDE,"5 Motor","Benzin")  }
+            {new SailBoat("hygge båd","1123222",1990,150,40,50,12,"I haven",BoatType.LASERJOLLE,510) },
+            {new MotorBoat("Titanic","Model 1",1995,180,400,500,120,"I havet",BoatType.RIB,"5 Motor","Benzin")  }
             };
 
 
