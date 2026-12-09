@@ -96,7 +96,7 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine("Valg 5");
                         Console.WriteLine("Indsæt bådens navn");
                         string bName = Console.ReadLine();
-                        Console.WriteLine("Indsæt bådens type:  1. Motorbåd      2. Laser-jolle     3. Feva  4. Optimistjolle     5. Wayfarer");
+                        Console.WriteLine("Indsæt bådens type:  1. Motorbåd (Rib)      2. Laser-jolle     3. Feva  4. Optimistjolle     5. Wayfarer");
                         int btype = int.Parse(Console.ReadLine());
                         Console.WriteLine("Indsæt bådens model");
                         string bModel = Console.ReadLine();
