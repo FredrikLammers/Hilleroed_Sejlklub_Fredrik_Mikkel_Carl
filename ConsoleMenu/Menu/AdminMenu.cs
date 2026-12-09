@@ -94,51 +94,51 @@ namespace ConsoleMenu.Menu
                         break;
                     case "5":
                         Console.WriteLine("Valg 5");
-Console.WriteLine("Indsæt bådens navn");
-string bName = Console.ReadLine();
-Console.WriteLine("Indsæt bådens type:  1. Motorbåd      2. Laser-jolle     3. Feva  4. Optimistjolle     5. Wayfarer");
-int btype = int.Parse(Console.ReadLine());
-Console.WriteLine("Indsæt bådens model");
-string bModel = Console.ReadLine();
-Console.WriteLine("Indsæt bådens højte, i meter");
-double bHight = double.Parse(Console.ReadLine());
-Console.WriteLine("Indsæt bådens længte, i meter");
-double bLength = double.Parse(Console.ReadLine());
-Console.WriteLine("Indsæt bådens bredde, i meter");
-double bWide = double.Parse(Console.ReadLine());
-Console.WriteLine("Indsæt bådens vægt, i kg");
-double bWeight = double.Parse(Console.ReadLine());
-Console.WriteLine("Indsæt bådens bygge år");
-int bBuildYear = int.Parse(Console.ReadLine());
-BoatType theBoatType;
-if (btype == 1)
-{
-    theBoatType = BoatType.RIB;
-    Console.WriteLine("Indsæt bådens oplysninger om motoren");
-    string bMotorDescription = Console.ReadLine();
-    Console.WriteLine("Hvilken brandsotf køre motoren på:   1. Benzin   2. Diesel   3. El");
-    int bFueltype = int.Parse(Console.ReadLine());
-    string bFuel = "";
-    if (bFueltype == 1) { bFuel = "Benzin"; }
-    if (bFueltype == 2) { bFuel = "Diesel"; }
-    if (bFueltype == 3) { bFuel = "El"; }
-    IBoat newBoat = new MotorBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType, bMotorDescription, bFuel);
-    _boatRepository.AddBoat(newBoat);
-}
-if (btype == 2)
-{
-    Console.WriteLine("Indsæt bådens sejlnummer");
-    int sailNo = int.Parse(Console.ReadLine());
-    bHight = 5.37;
-    bLength = 4.23;
-    bWide = 1.37;
-    bWeight = 59;
-    theBoatType = BoatType.LASERJOLLE;
-    IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType,sailNo);
-    _boatRepository.AddBoat(newBoat);
-}
-if (btype == 3)
-{
+                        Console.WriteLine("Indsæt bådens navn");
+                        string bName = Console.ReadLine();
+                        Console.WriteLine("Indsæt bådens type:  1. Motorbåd      2. Laser-jolle     3. Feva  4. Optimistjolle     5. Wayfarer");
+                        int btype = int.Parse(Console.ReadLine());
+                        Console.WriteLine("Indsæt bådens model");
+                        string bModel = Console.ReadLine();
+                        Console.WriteLine("Indsæt bådens højte, i meter");
+                        double bHight = double.Parse(Console.ReadLine());
+                        Console.WriteLine("Indsæt bådens længte, i meter");
+                        double bLength = double.Parse(Console.ReadLine());
+                        Console.WriteLine("Indsæt bådens bredde, i meter");
+                        double bWide = double.Parse(Console.ReadLine());
+                        Console.WriteLine("Indsæt bådens vægt, i kg");
+                        double bWeight = double.Parse(Console.ReadLine());
+                        Console.WriteLine("Indsæt bådens bygge år");
+                        int bBuildYear = int.Parse(Console.ReadLine());
+                        BoatType theBoatType;
+                        if (btype == 1)
+                        {
+                            theBoatType = BoatType.RIB;
+                            Console.WriteLine("Indsæt bådens oplysninger om motoren");
+                            string bMotorDescription = Console.ReadLine();
+                            Console.WriteLine("Hvilken brandsotf køre motoren på:   1. Benzin   2. Diesel   3. El");
+                            int bFueltype = int.Parse(Console.ReadLine());
+                            string bFuel = "";
+                            if (bFueltype == 1) { bFuel = "Benzin"; }
+                            if (bFueltype == 2) { bFuel = "Diesel"; }
+                            if (bFueltype == 3) { bFuel = "El"; }
+                            IBoat newBoat = new MotorBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType, bMotorDescription, bFuel);
+                            _boatRepository.AddBoat(newBoat);
+                        }
+                        if (btype == 2)
+                        {
+                            Console.WriteLine("Indsæt bådens sejlnummer");
+                            int sailNo = int.Parse(Console.ReadLine());
+                            bHight = 5.37;
+                            bLength = 4.23;
+                            bWide = 1.37;
+                            bWeight = 59;
+                            theBoatType = BoatType.LASERJOLLE;
+                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType,sailNo);
+                            _boatRepository.AddBoat(newBoat);
+                        }
+                        if (btype == 3)
+                        {
 
                             theBoatType = BoatType.FEVA;
                             Console.WriteLine("Indsæt bådens sejlnummer");
