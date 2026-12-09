@@ -1,5 +1,6 @@
 ﻿using SailClubLibrary.Models;
 using SailClubLibrary.Services;
+using System.Collections.Concurrent;
 
 Boat b1 = new Boat("Lotte", "L1", 2010, 10, 20, 30, 40, "I haven", BoatType.LASERJOLLE);
 Boat b2 = new Boat("Gitte", "G1", 2020, 100, 200, 300, 400, "I haven", BoatType.FEVA);
@@ -9,6 +10,7 @@ Repair r2 = new Repair(b2, "Ødlagt ror", 0, false);
 RepairRepository repairList = new RepairRepository();
 
 repairList.AddRepair(r1);
+repairList.AddRepair(r2);
 
 Console.WriteLine();
 Console.WriteLine("Tester Repair SearchRepair");
@@ -17,11 +19,11 @@ Console.WriteLine();
 Repair rFound = repairList.SearchRepair(r1.No);
 Console.WriteLine(rFound.ToString());
 
+Console.WriteLine();
+Console.WriteLine("Tester Repaier PrintAllRepair");
+Console.WriteLine();
 
-
-
-
-
+repairList.PrintAllRepair();
 
 
 
