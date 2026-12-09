@@ -4,27 +4,27 @@ namespace SailClubLibrary.Models
 {
     public class Event : IEvent
     {
-        private int _antaldeltager;
+        private int _maxDeltager;
 
-        public Event(string date, int antaldeltager, string beskrivelse)
+        public Event(string date, int maxDeltager, string beskrivelse)
         {
-            date = Date ;
-            antaldeltager = Antaldeltager;
-            beskrivelse = Beskrivelse;
+            Date = date;
+            MaxDeltager = maxDeltager;
+            Beskrivelse = beskrivelse;
         }
 
         public string Date { get; set; }
-        public int Antaldeltager
+        public int MaxDeltager
         { 
-            get { return _antaldeltager; }
-            set { _antaldeltager = value; }
+            get { return _maxDeltager; }
+            set { _maxDeltager = value; }
         }
 
         public string Beskrivelse { get; set; } 
        
         public override string ToString()
         {
-            return $"Dato: {Date}, deltagerne {Antaldeltager}, Beskrivele {Beskrivelse} ";
+            return $"Dato: {Date}, deltagerne {MaxDeltager}, Beskrivele {Beskrivelse} ";
         }
     }
 }

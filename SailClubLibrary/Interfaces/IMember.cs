@@ -12,8 +12,9 @@ namespace SailClubLibrary.Interfaces
         string Mobile { get; set; }
         string Adress { get; set; }
         int BirthYear { get; set; }
-        #endregion
         MemberRole RoleType { get; set; }
+        #endregion
+
         #region Methods
         string ToString();
         #endregion
