@@ -6,6 +6,6 @@ namespace SailClubLibrary.Models
 {
     public enum BoatType
     {
-        MOTORBÅD, SEJLBÅD, JOLLE
+        LASERJOLLE, FEVA, OPTIMISTJOLLE, WAYFARER, SNIPE, RIB // RIB er en motorbåds type
     }
 }

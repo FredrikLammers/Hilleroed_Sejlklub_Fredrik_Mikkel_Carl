@@ -12,25 +12,26 @@ namespace SailClubLibrary.Data
         private static Dictionary<string, IMember> _memberData =
             new Dictionary<string, IMember>()
             {
-                {"204578", new Member("Riki", "204578", "kistevej 68", 2004) },
-                {"200000", new Committee("mikmik", "200000", "Brandsbjergvej 68", 2004, true, CommitteeRole.Formand) }
+                {"204578", new Member("Riki", "204578", "kistevej 68", 2004, MemberRole.Member) },
+                {"432122", new Member("Laura", "432122", "klippevej 62", 2008, MemberRole.Member) },
+                {"123444", new Member("Kasper", "123444", "kustrupvej 66", 2006, MemberRole.Member) },
+                {"200000", new Committee("mikmik", "200000", "Brandsbjergvej 68", 2004, true, MemberRole.Formand) },
+                {"304540", new Committee("Torben", "304540", "Skollingevej 12", 1953, true, MemberRole.Næstformand) },
+                {"202132", new Committee("Kirsten", "202132", "Dråbevej 78", 1994, true, MemberRole.Sekretær) }
             };
         private static List<IBoat> _boatData =
             new List<IBoat>()
             {
-            {new Boat("hygge båd","1123222",1990,150,40,50,12,"Motor er fin","I haven",BoatType.MOTORBÅD) },
-            {new Boat("Titanic","Model 1",1995,180,400,500,120,"5 Motor","I havet",BoatType.MOTORBÅD)  }
+            {new SailBoat("hygge båd","1123222",1990,150,40,50,12,"I haven",BoatType.LASERJOLLE,510) },
+            {new MotorBoat("Titanic","Model 1",1995,180,400,500,120,"I havet",BoatType.RIB,"5 Motor","Benzin")  }
             };
-        private static Dictionary<string, IEvent> _eventData =
-            new Dictionary<string, IEvent>()
-        {
-                { "12121212", new Event("12121212", 3, "Fest")},
-                {"16161616", new Event("16161616",4,"jule forkost") },
-                {"17171717", new Event("17171717", 3,"påske midda") },
-        };
+
        
+
+
         #endregion
 
+        #region Properties
         public static List<IBoat> BoatData
         {
             get { return _boatData; }
@@ -40,9 +41,9 @@ namespace SailClubLibrary.Data
         {
             get { return _memberData; }
         }
-       public static Dictionary<string, IEvent> EventData
-       {
-            get { return _eventData; }
-       }
+        
+
+
+ 
     }
 }

@@ -1,16 +1,18 @@
 ﻿using SailClubLibrary.Interfaces;
-using SailClubLibrary.Services;
 using SailClubLibrary.Models;
+using SailClubLibrary.Services;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
+using System.Net.NetworkInformation;
 using System.Text;
 
 namespace ConsoleMenu.Menu
 {
     public class AdminMenu
     {
+        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Slet et medlem\n\t8. Selt en båd\n\t9. Selt et event\n\t9. Book en båd\n\t10. Tilmelde sig til et event\n\t11. Send båd til reparation\n\tQ. Afslut\n\nIndtast valg:";
 
-        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Slet et medlem\n\t8. Book en båd \n\tQ. Afslut\n\nIndtast valg:";
 
         private BoatRepository _boatRepository = new BoatRepository();
         private MemberRepository _memberRepository = new MemberRepository();
@@ -33,12 +35,12 @@ namespace ConsoleMenu.Menu
                 {
                     case "1":
                         Console.WriteLine("Valg 1");
-                        _memberRepository.PrintAllMembers();
+                        _memberRepository.MemberList();
                         Console.ReadLine();
                         break;
                     case "2":
                         Console.WriteLine("Valg 2");
-                        _boatRepository.BoatMenu();
+                        _boatRepository.BoatOverview();
                         Console.ReadLine();
                         break;
                     case "3":
@@ -63,68 +65,105 @@ namespace ConsoleMenu.Menu
                         {
                             Console.WriteLine("indsæt bestyrelsens rolle: 1.Formand  2.Næstformand  3.Kasserer  4.Sekretær");
                             int cType = int.Parse(Console.ReadLine());
-                            CommitteeRole roleType;
+                            MemberRole roleType;
                             if(cType == 1)
                             {
-                                roleType = CommitteeRole.Formand;
+                                roleType = MemberRole.Formand;
                             }
                             else if(cType == 2)
                             {
-                                roleType = CommitteeRole.Næstformand;
+                                roleType = MemberRole.Næstformand;
                             }
                             else if (cType == 3)
                             {
-                                roleType = CommitteeRole.Kasserer;
+                                roleType = MemberRole.Kasserer;
                             }
                             else
                             {
-                                roleType = CommitteeRole.Sekretær;
+                                roleType = MemberRole.Sekretær;
                             }
                             IMember newMember = new Committee(mNavn, mMobil, mAdresse, mFødselsÅr, mIsCommittee, roleType);
                             _memberRepository.AddMember(newMember);
                         }
                         else
                         {
-                            IMember newMember = new Member(mNavn, mMobil, mAdresse, mFødselsÅr);
+                            MemberRole roleType = MemberRole.Member;
+                            IMember newMember = new Member(mNavn, mMobil, mAdresse, mFødselsÅr, roleType);
                             _memberRepository.AddMember(newMember);
                         }
                         break;
                     case "5":
                         Console.WriteLine("Valg 5");
-                        Console.WriteLine("Indsæt bådens navn");
-                        string bName = Console.ReadLine();
-                        Console.WriteLine("Indsæt bådens type:  1. Motorbåd      2. Sejlbåd      3. Jolle");
-                        int btype = int.Parse(Console.ReadLine());
-                        BoatType theBoatType;
-                        if (btype == 1)
-                        {
-                            theBoatType = BoatType.MOTORBÅD;
-                        }
-                        if (btype == 2)
-                        {
-                            theBoatType = BoatType.SEJLBÅD;
-                        }
-                        else
-                        {
-                            theBoatType = BoatType.JOLLE;
-                        }
-                        Console.WriteLine("Indsæt bådens model");
-                        string bModel = Console.ReadLine();
-                        Console.WriteLine("Indsæt bådens bygge år");
-                        int bBuildYear = int.Parse(Console.ReadLine());
-                        Console.WriteLine("Indsæt bådens oplysninger om motoren");
-                        string bMotorDescription = Console.ReadLine(); 
-                        Console.WriteLine("Indsæt bådens højte, i meter");
-                        double bHight = double.Parse(Console.ReadLine());
-                        Console.WriteLine("Indsæt bådens længte, i meter");
-                        double bLength = double.Parse(Console.ReadLine());
-                        Console.WriteLine("Indsæt bådens bredde, i meter");
-                        double bWide = double.Parse(Console.ReadLine());
-                        Console.WriteLine("Indsæt bådens vægt, i kg");
-                        double bWeight = double.Parse(Console.ReadLine());
-                        IBoat newBoat = new Boat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, bMotorDescription, "I havnen",theBoatType);
-                        _boatRepository.AddBoat(newBoat);
-                        break;
+Console.WriteLine("Indsæt bådens navn");
+string bName = Console.ReadLine();
+Console.WriteLine("Indsæt bådens type:  1. Motorbåd      2. Laser-jolle     3. Feva  4. Optimistjolle     5. Wayfarer");
+int btype = int.Parse(Console.ReadLine());
+Console.WriteLine("Indsæt bådens model");
+string bModel = Console.ReadLine();
+Console.WriteLine("Indsæt bådens højte, i meter");
+double bHight = double.Parse(Console.ReadLine());
+Console.WriteLine("Indsæt bådens længte, i meter");
+double bLength = double.Parse(Console.ReadLine());
+Console.WriteLine("Indsæt bådens bredde, i meter");
+double bWide = double.Parse(Console.ReadLine());
+Console.WriteLine("Indsæt bådens vægt, i kg");
+double bWeight = double.Parse(Console.ReadLine());
+Console.WriteLine("Indsæt bådens bygge år");
+int bBuildYear = int.Parse(Console.ReadLine());
+BoatType theBoatType;
+if (btype == 1)
+{
+    theBoatType = BoatType.RIB;
+    Console.WriteLine("Indsæt bådens oplysninger om motoren");
+    string bMotorDescription = Console.ReadLine();
+    Console.WriteLine("Hvilken brandsotf køre motoren på:   1. Benzin   2. Diesel   3. El");
+    int bFueltype = int.Parse(Console.ReadLine());
+    string bFuel = "";
+    if (bFueltype == 1) { bFuel = "Benzin"; }
+    if (bFueltype == 2) { bFuel = "Diesel"; }
+    if (bFueltype == 3) { bFuel = "El"; }
+    IBoat newBoat = new MotorBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType, bMotorDescription, bFuel);
+    _boatRepository.AddBoat(newBoat);
+}
+if (btype == 2)
+{
+    Console.WriteLine("Indsæt bådens sejlnummer");
+    int sailNo = int.Parse(Console.ReadLine());
+    bHight = 5.37;
+    bLength = 4.23;
+    bWide = 1.37;
+    bWeight = 59;
+    theBoatType = BoatType.LASERJOLLE;
+    IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType,sailNo);
+    _boatRepository.AddBoat(newBoat);
+}
+if (btype == 3)
+{
+
+    theBoatType = BoatType.FEVA;
+    Console.WriteLine("Indsæt bådens sejlnummer");
+    int sailNo = int.Parse(Console.ReadLine());
+    IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType,sailNo);
+    _boatRepository.AddBoat(newBoat);
+}
+if (btype == 4)
+{
+    theBoatType = BoatType.OPTIMISTJOLLE;
+    Console.WriteLine("Indsæt bådens sejlnummer");
+    int sailNo = int.Parse(Console.ReadLine());
+    IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType,sailNo);
+    _boatRepository.AddBoat(newBoat);
+}
+if (btype == 5)
+{
+    theBoatType = BoatType.WAYFARER;
+    Console.WriteLine("Indsæt bådens sejlnummer");
+    int sailNo = int.Parse(Console.ReadLine());
+    IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType,sailNo);
+    _boatRepository.AddBoat(newBoat);
+}
+
+                            break;
                     case "6":
                         Console.WriteLine("Valg 6");
 
@@ -143,6 +182,18 @@ namespace ConsoleMenu.Menu
                         Console.ReadLine();
 
                         break;
+                    case "8":
+                        Console.WriteLine("----- Visning af både -----");
+                        _boatRepository.BoatOverview();
+                        Console.WriteLine("---------------------------");
+                        Console.WriteLine("Indtast bådens nummer for at seltte den");
+                        int rBoat = int.Parse(Console.ReadLine());
+                        _boatRepository.RemoveBoat(rBoat);
+                        Console.WriteLine();
+                        Console.WriteLine("Båden er nu slettet");
+                        Console.WriteLine();
+                        break;
+                    
 
 
 

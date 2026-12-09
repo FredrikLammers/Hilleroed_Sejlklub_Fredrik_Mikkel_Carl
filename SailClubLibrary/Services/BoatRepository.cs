@@ -1,9 +1,10 @@
-﻿using SailClubLibrary.Models;
+﻿using SailClubLibrary.Data;
 using SailClubLibrary.Interfaces;
+using SailClubLibrary.Models;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
-using SailClubLibrary.Data;
 
 namespace SailClubLibrary.Services
 {
@@ -26,11 +27,11 @@ namespace SailClubLibrary.Services
         #endregion
 
         #region Method
-        public void AddBoat(IBoat boat)
+        public void AddBoat(IBoat menuItem)
         {
-            if (boat.No == null)
+            if (GetBoatByNo(menuItem.No) == null)
             {
-                _boatList.Add(boat);
+                _boatList.Add(menuItem);
             }
         }
 
@@ -74,7 +75,7 @@ namespace SailClubLibrary.Services
             IBoat? boat = GetBoatByNo(no);
             if (boat.No != null)
             {
-                Console.WriteLine("Hvilken til stand er båden?");
+                Console.WriteLine("Hvilken tilstand er båden?");
                 string newStatus = Console.ReadLine();
                 boat.Status = newStatus;
             }
@@ -82,27 +83,29 @@ namespace SailClubLibrary.Services
         }
 
 
-        public void BoatMenu()
+        public void BoatOverview()
         {
+            Console.WriteLine();
             Console.WriteLine("---------- Hillerød Sejlklubs Både ----------");
-            PrintBoatByType("Motorbåde",BoatType.MOTORBÅD);
-            PrintBoatByType("Sejlbøde", BoatType.SEJLBÅD);
-            PrintBoatByType("Jolle", BoatType.JOLLE);
+            PrintBoatByType("Motorbåde",BoatType.RIB);
+            PrintBoatByType("Laser-joller", BoatType.LASERJOLLE);
+            PrintBoatByType("Feva", BoatType.FEVA);
+            PrintBoatByType("Optimistjolle", BoatType.OPTIMISTJOLLE);
+            PrintBoatByType("Wayfarer", BoatType.WAYFARER);
             Console.WriteLine("---------------------------------------------");
         }
 
-        public void PrintBoatByType(string type,BoatType boatType)
+
+        public void PrintBoatByType(string type,BoatType boat)
         {
-            List<IBoat> list = ListOfChoosenBoatType(boatType);
+            List<IBoat> list = ListOfChoosenBoatType(boat);
             Console.WriteLine();
-            Console.WriteLine($"{type}");
+            Console.WriteLine($"{type}:");
             Console.WriteLine();
-            foreach (IBoat b in list)
+            foreach (Boat b in list)
             {
-                Console.WriteLine($"{b.No} - Status: {b.Status} - Navn: {b.Name} - Model: {b.Model} - Bygget: {b.BuildYear} - Højte: {b.Hight}, Længte: {b.Length}, Bredde: {b.Wide} - MotorOplysninger: {b.MotorDescription} ");
+                Console.WriteLine(b.ToString());
             }
-
-
         }
 
 

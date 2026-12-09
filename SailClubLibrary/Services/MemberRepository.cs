@@ -59,7 +59,44 @@ namespace SailClubLibrary.Services
             }
         }
 
-        
+        public List<IMember> CommitteeList(MemberRole roleType)
+        {
+            List<IMember> rTypeList = new List<IMember>();
+            foreach(IMember m in _members.Values)
+            {
+                if(m.RoleType == roleType)
+                {
+                    rTypeList.Add(m);
+                }
+            }
+            return rTypeList;
+        }
+
+        public void PrintMembersByRole(string type, MemberRole roleType)
+        {
+            List<IMember> list = CommitteeList(roleType);
+            Console.WriteLine();
+            Console.WriteLine($"{type}:");
+            Console.WriteLine();
+            foreach (IMember p in list)
+            {
+                Console.WriteLine(p.ToString());
+                
+            }
+        }
+
+        public void MemberList()
+        {
+            Console.WriteLine("--------------- Klub-medlemmer ---------------");
+            PrintMembersByRole("Medlem", MemberRole.Member);
+            PrintMembersByRole("Formand", MemberRole.Formand);
+            PrintMembersByRole("Næstformand", MemberRole.Næstformand);
+            PrintMembersByRole("Kasserer", MemberRole.Kasserer);
+            PrintMembersByRole("Sekretær", MemberRole.Sekretær);
+            Console.WriteLine("-----------------------------------------------------");
+        }
+
+
         #endregion
 
     }

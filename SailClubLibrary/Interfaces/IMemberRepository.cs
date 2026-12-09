@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SailClubLibrary.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -16,6 +17,11 @@ namespace SailClubLibrary.Interfaces
         IMember GetMemberByMobile(string mobile);
         void RemoveMember(string mobile);
         void PrintAllMembers();
+
+        List<IMember> CommitteeList(MemberRole roleType);
+        void MemberList();
+
+
         #endregion
     }
 }
