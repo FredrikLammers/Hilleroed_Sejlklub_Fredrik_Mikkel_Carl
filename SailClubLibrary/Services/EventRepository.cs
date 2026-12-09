@@ -1,8 +1,5 @@
 ﻿using SailClubLibrary.Interfaces;
 using SailClubLibrary.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SailClubLibrary.Services
 {
@@ -28,23 +25,23 @@ namespace SailClubLibrary.Services
         public List<IEvent> GetAll()
         {
             List<IEvent> get_List = new List<IEvent>();
-            foreach (IEvent x in _event.Values)
-            {
-                get_List.Add(x);
-            }
-            return get_List;
+            //foreach (IEvent x in _event.Values)
+            //{
+            //    get_List.Add(x);
+            //}
+            return _event.Values.ToList();
         }
 
         public IEvent GetEventByDato(string dato)
         {
-            if (_event.ContainsKey(dato))
-            {
-                return _event[dato];
-            }
-            return null;
+            return _event.GetValueOrDefault(dato);
+            //{
+            //    return _event[dato];
+            //}
+            //return null;
         }
 
-        public List<IEvent> DeltagerTilEvent()
+        public List<IEvent> AntalDeltagereTilEvent()
         {
             throw new NotImplementedException();
         }
@@ -63,7 +60,7 @@ namespace SailClubLibrary.Services
         {
             foreach (Event x in _event.Values)
             {
-                Console.WriteLine($"{x.Deltager}, {x.Beskrivelse}, {x.Date}");
+                Console.WriteLine($"{x.ToString()}");
             }
         }
 

@@ -4,14 +4,14 @@ using System.Text;
 
 namespace SailClubLibrary.Models
 {
-    public class booking
+    public class Booking
     {
 
 
-        public booking(string startdato,string slutdato, bool udeatsejle)
+        public Booking(string startdato,string slutdato, bool udeatsejle)
         {
-            startdato = StartDato;
-            slutdato = SluttDato;
+            StartDato = startdato;
+            SluttDato = slutdato; 
             udeatsejle = UdeAtSejle;
         }
 

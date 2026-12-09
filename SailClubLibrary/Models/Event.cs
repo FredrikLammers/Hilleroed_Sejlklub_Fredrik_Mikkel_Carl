@@ -1,34 +1,30 @@
 ﻿using SailClubLibrary.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace SailClubLibrary.Models
 {
     public class Event : IEvent
     {
-        private int _deltager;
+        private int _antaldeltager;
 
-        public Event(string date, int deltager, string beskrivelse)
+        public Event(string date, int antaldeltager, string beskrivelse)
         {
             date = Date ;
-            deltager = Deltager;
+            antaldeltager = Antaldeltager;
             beskrivelse = Beskrivelse;
         }
 
         public string Date { get; set; }
-        public int Deltager
+        public int Antaldeltager
         { 
-            get { return _deltager; }
-            set { _deltager = value; }
+            get { return _antaldeltager; }
+            set { _antaldeltager = value; }
         }
 
         public string Beskrivelse { get; set; } 
        
         public override string ToString()
         {
-            return $"Dato: {Date}, deltagerne {Deltager}, Beskrivele {Beskrivelse} ";
+            return $"Dato: {Date}, deltagerne {Antaldeltager}, Beskrivele {Beskrivelse} ";
         }
     }
 }
