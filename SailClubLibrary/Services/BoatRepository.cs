@@ -92,6 +92,7 @@ namespace SailClubLibrary.Services
             PrintBoatByType("Feva", BoatType.FEVA);
             PrintBoatByType("Optimistjolle", BoatType.OPTIMISTJOLLE);
             PrintBoatByType("Wayfarer", BoatType.WAYFARER);
+            PrintBoatByType("Snipe", BoatType.SNIPE);
             Console.WriteLine("---------------------------------------------");
         }
 

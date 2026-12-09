@@ -96,7 +96,7 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine("Valg 5");
                         Console.WriteLine("Indsæt bådens navn");
                         string bName = Console.ReadLine();
-                        Console.WriteLine("Indsæt bådens type:  1. Motorbåd (Rib)      2. Laser-jolle     3. Feva  4. Optimistjolle     5. Wayfarer");
+                        Console.WriteLine("Indsæt bådens type:  1. Motorbåd (Rib)      2. Laser-jolle     3. Feva     4. Optimistjolle     5. Wayfarer     6. Snipe");
                         int btype = int.Parse(Console.ReadLine());
                         Console.WriteLine("Indsæt bådens model");
                         string bModel = Console.ReadLine();
@@ -162,7 +162,14 @@ namespace ConsoleMenu.Menu
                             IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType, sailNo);
                             _boatRepository.AddBoat(newBoat);
                         }
-
+                        if (btype == 6)
+                        {
+                            theBoatType = BoatType.SNIPE;
+                            Console.WriteLine("Indsæt bådens sejlnummer");
+                            int sailNo = int.Parse(Console.ReadLine());
+                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType, sailNo);
+                            _boatRepository.AddBoat(newBoat);
+                        }
                             break;
                     case "6":
                         Console.WriteLine("Valg 6");
