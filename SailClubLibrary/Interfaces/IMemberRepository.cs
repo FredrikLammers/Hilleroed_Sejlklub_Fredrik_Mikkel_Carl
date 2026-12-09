@@ -13,15 +13,12 @@ namespace SailClubLibrary.Interfaces
 
         #region Methods
         void AddMember(IMember member);
-        //List<IMedlem> GetAll();
         IMember GetMemberByMobile(string mobile);
         void RemoveMember(string mobile);
         void PrintAllMembers();
-
+        void PrintMembersByRole(string type, MemberRole roleType);
         List<IMember> CommitteeList(MemberRole roleType);
         void MemberList();
-
-
         #endregion
     }
 }

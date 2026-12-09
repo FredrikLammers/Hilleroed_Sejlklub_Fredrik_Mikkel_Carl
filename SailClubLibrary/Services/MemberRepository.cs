@@ -81,7 +81,7 @@ namespace SailClubLibrary.Services
             foreach (IMember p in list)
             {
                 Console.WriteLine(p.ToString());
-                
+                Console.WriteLine();
             }
         }
 
@@ -89,6 +89,7 @@ namespace SailClubLibrary.Services
         {
             Console.WriteLine("--------------- Klub-medlemmer ---------------");
             PrintMembersByRole("Medlem", MemberRole.Member);
+            Console.WriteLine("-------------- Klub-bestyrelse --------------");
             PrintMembersByRole("Formand", MemberRole.Formand);
             PrintMembersByRole("Næstformand", MemberRole.Næstformand);
             PrintMembersByRole("Kasserer", MemberRole.Kasserer);
