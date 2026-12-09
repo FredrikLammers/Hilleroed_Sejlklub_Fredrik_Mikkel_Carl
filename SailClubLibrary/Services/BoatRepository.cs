@@ -27,11 +27,11 @@ namespace SailClubLibrary.Services
         #endregion
 
         #region Method
-        public void AddBoat(IBoat menuItem)
+        public void AddBoat(IBoat boat)
         {
-            if (GetBoatByNo(menuItem.No) == null)
+            if (GetBoatByNo(boat.No) == null)
             {
-                _boatList.Add(menuItem);
+                _boatList.Add(boat);
             }
         }
 
@@ -87,11 +87,12 @@ namespace SailClubLibrary.Services
         {
             Console.WriteLine();
             Console.WriteLine("---------- Hillerød Sejlklubs Både ----------");
-            PrintBoatByType("Motorbåde",BoatType.RIB);
+            PrintBoatByType("Motorbåde - Rib",BoatType.RIB);
             PrintBoatByType("Laser-joller", BoatType.LASERJOLLE);
             PrintBoatByType("Feva", BoatType.FEVA);
             PrintBoatByType("Optimistjolle", BoatType.OPTIMISTJOLLE);
             PrintBoatByType("Wayfarer", BoatType.WAYFARER);
+            PrintBoatByType("Snipe", BoatType.SNIPE);
             Console.WriteLine("---------------------------------------------");
         }
 

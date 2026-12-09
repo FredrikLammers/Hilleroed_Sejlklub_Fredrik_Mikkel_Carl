@@ -10,7 +10,7 @@ namespace SailClubLibrary.Models
 
         #region Instant Field
 
-        private int _counter;
+        private static int _counter;
         private int _no;
         private double _price;
         #endregion
