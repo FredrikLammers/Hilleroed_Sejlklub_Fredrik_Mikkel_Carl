@@ -25,10 +25,13 @@ Console.WriteLine();
 
 repairList.PrintAllRepair();
 
+Console.WriteLine();
+Console.WriteLine("Tester Repaier PrintAllRepair, after r1 is deleted");
+Console.WriteLine();
 
+repairList.DeleteRepair(r1.No);
 
-
-
+repairList.PrintAllRepair();
 
 
 

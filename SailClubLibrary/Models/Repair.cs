@@ -7,14 +7,11 @@ namespace SailClubLibrary.Models
 {
     public class Repair
     {
-
         #region Instant Field
-
         private static int _counter;
         private int _no;
         private double _price;
         #endregion
-
 
         #region Constructor
         public Repair(Boat boat,string description,double price,bool fix)
@@ -60,9 +57,5 @@ namespace SailClubLibrary.Models
         }
 
         #endregion
-
-
-
-
     }
 }

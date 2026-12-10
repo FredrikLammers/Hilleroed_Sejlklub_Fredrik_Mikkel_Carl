@@ -12,13 +12,13 @@ namespace SailClubLibrary.Services
     {
 
         #region Instant Field
-        private List<Repair> _repairs;
+        private Dictionary<int,Repair> _repairs;
         #endregion
 
         #region Constructor
         public RepairRepository()
         {
-            _repairs = new List<Repair>();
+            _repairs = new Dictionary<int,Repair>();
         }
         #endregion
 
@@ -27,41 +27,47 @@ namespace SailClubLibrary.Services
         {
             if (SearchRepair(repair.No) == null)
             {
-                _repairs.Add(repair);
+                _repairs.Add(repair.No,repair);
                 repair.Boat.Status = "Til reparation";
             }
         }
 
         public Repair? SearchRepair(int repairNo)
         {
-            foreach (Repair r in _repairs)
+            if (_repairs.ContainsKey(repairNo))
             {
-                if (r.No == repairNo)
-                {
-                    return r;
-                }
+                return _repairs[repairNo];
             }
             return null;
         }
         public void DeleteRepair(int repairNo)
-        {
-            Repair? repairToBeRemoved = SearchRepair(repairNo);
-           
-            if (repairToBeRemoved != null)
+        {           
+            if (_repairs.ContainsKey(repairNo) != null)
             {
-                repairToBeRemoved.Fixed = true;
-                _repairs.Remove(repairToBeRemoved);
+                _repairs.Remove(repairNo);
             }
         }
 
         public void PrintAllRepair()
         {
-            foreach (Repair r in _repairs)
+            foreach (Repair r in _repairs.Values)
             {
                 Console.WriteLine($"{r.No} * {r.Boat.Name} - {r.Description} | Pris: {r.CalculateRepairPirce()}kr |");
                 Console.WriteLine();
             }
         }
+
+        public Repair BoatFixedByNo(int repairNo) // Metode der siger at båden er fixet.
+        {
+            Repair returnRepair = SearchRepair(repairNo);
+            returnRepair.Fixed = true;
+            returnRepair.Description = "I haven";
+            return returnRepair;
+        }
+
+        // Metode der siger hvilke dele af båden er fixet.
+
+
         #endregion
 
     }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SailClubLibrary.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -9,6 +10,9 @@ namespace SailClubLibrary.Interfaces
         string StartDato { get; set; }
         string SlutDato { get; set; }
         bool UdeAtSejle { get; set; }
+        string Destination { get; set; }
+        Member Member { get; set; }
+        Boat Boat { get; set; }
 
         string ToString();
     }

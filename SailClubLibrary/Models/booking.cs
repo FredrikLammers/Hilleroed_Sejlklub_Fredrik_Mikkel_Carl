@@ -1,23 +1,28 @@
-﻿using System;
+﻿using SailClubLibrary.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace SailClubLibrary.Models
 {
-    public class booking
+    public class Booking : IBooking
     {
 
 
-        public booking(string startdato,string slutdato, bool udeatsejle)
+        public Booking(Member member, Boat boat,string startdato,string slutdato, bool udeatsejle)
         {
             startdato = StartDato;
-            slutdato = SluttDato;
+            slutdato = SlutDato;
             udeatsejle = UdeAtSejle;
         }
 
         public string StartDato { get; set; }
-        public string SluttDato { get; set; }
+        public string SlutDato { get; set; }
         public bool UdeAtSejle { get; set; }
+        public string Destination { get; set; }
+        public Member Member { get; set; }
+        public Boat Boat { get; set; }
+
 
         public override string ToString()
         {

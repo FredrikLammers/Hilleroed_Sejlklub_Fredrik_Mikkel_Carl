@@ -4,9 +4,9 @@ using System.Text;
 
 namespace SailClubLibrary.Models
 {
-    public class blog
+    public class Blog
     {
-        public blog(string nyhder, string opdateringer )
+        public Blog(string nyhder, string opdateringer )
         {
             nyhder = Nyheder;
             opdateringer = Opdateringer;
