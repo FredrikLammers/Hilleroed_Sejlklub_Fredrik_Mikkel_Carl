@@ -21,7 +21,7 @@ namespace SailClubLibrary.Services
 
         public void AddRegistration(Registration registration)
         {
-            if(GetRegistrationByNumber(registration.Nr) == null)
+            if(GetRegistrationByMember(registration.Member) == null)
             {
                 _registrations.Add(registration);
             }
@@ -29,11 +29,11 @@ namespace SailClubLibrary.Services
 
         
 
-        public Registration GetRegistrationByNumber(int number)
+        public Registration GetRegistrationByMember(IMember member)
         {
             foreach(Registration r in _registrations)
             {
-                if(r.Nr == number)
+                if(r.Member == member)
                 {
                     return r;
                 }
@@ -41,11 +41,11 @@ namespace SailClubLibrary.Services
             return null;
         }
 
-        public void RemoveRegistration(int number)
+        public void RemoveRegistration(IMember member)
         {
             foreach(Registration r in _registrations)
             {
-                if(GetRegistrationByNumber(r.Nr) != null)
+                if(GetRegistrationByMember(member) != null)
                 {
                     _registrations.Remove(r);
                 }

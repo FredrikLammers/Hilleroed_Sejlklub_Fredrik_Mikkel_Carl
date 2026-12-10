@@ -10,8 +10,8 @@ namespace SailClubLibrary.Interfaces
         int Count { get; }
 
         void AddRegistration(Registration registration);
-        Registration GetRegistrationByNumber(int number);
-        void RemoveRegistration(int number);
+        Registration GetRegistrationByMember(IMember member);
+        void RemoveRegistration(IMember member);
         void PrintAll();
     }
 }
