@@ -8,4 +8,4 @@ Console.WriteLine("Hello, World!");
 AdminMenu am1 = new AdminMenu();
 
 am1.ShowAdminMenu();
-
+Console.WriteLine("67");

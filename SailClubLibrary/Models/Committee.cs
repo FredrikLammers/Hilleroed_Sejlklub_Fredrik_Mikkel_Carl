@@ -8,14 +8,12 @@ namespace SailClubLibrary.Models
     {
         #region Properties
         public bool IsCommittee { get; set; }
-        public MemberRole RoleType { get; set; }
         #endregion
 
         #region Construktor
         public Committee(string name, string mobile, string adress, int birthYear, bool isCommittee, MemberRole roleType):base(name, mobile, adress, birthYear, roleType)
         {
             IsCommittee = isCommittee;
-            RoleType = roleType;
         }
         #endregion
 
