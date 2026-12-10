@@ -13,7 +13,6 @@ namespace SailClubLibrary.Services
 
 
 
-
         public void Addbooking(IBooking booking)
         {
             throw new NotImplementedException();

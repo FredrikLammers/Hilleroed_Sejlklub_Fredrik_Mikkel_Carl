@@ -5,22 +5,24 @@ using System.Text;
 
 namespace SailClubLibrary.Models
 {
-    public class Tilmelding
+    public class Registration
     {
         public IMember Member { get; set; }
         public IEvent Event { get; set; }
         public int Nr { get; set; }
-        private static int Counter = 0;
-        public Tilmelding(IEvent theEvent, IMember member)
+        public string Comment { get; set; }
+        private static int _counter = 0;
+        public Registration(IEvent theEvent, IMember member, string comment)
         {
-            Nr = ++Counter;
+            Nr = ++_counter;
             Member = member;
             Event = theEvent;
+            Comment = comment;
         }
 
         public override string ToString()
         {
-            return $" {Member.Name} er den {Nr}. der har tilmeldt sig til eventet på {Event.Date}. ";
+            return $" {Member.Name} er den {Nr}. tilmelding til eventet den {Event.Date}. (Kommentar '{Comment}') ";
         }
 
     }

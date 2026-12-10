@@ -6,7 +6,7 @@ namespace SailClubLibrary.Interfaces
     {
         string Date { get; set; }
         int MaxDeltager { get; set; }
-        string Beskrivelse { get; set; }
+        string Description { get; set; }
 
         string ToString();
 

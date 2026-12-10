@@ -1,4 +1,5 @@
-﻿using SailClubLibrary.Interfaces;
+﻿using SailClubLibrary.Data;
+using SailClubLibrary.Interfaces;
 using SailClubLibrary.Models;
 
 namespace SailClubLibrary.Services
@@ -9,10 +10,10 @@ namespace SailClubLibrary.Services
 
         public EventRepository()
         {
-           // _dettegende =
+            _events = MockData.EventData;
         }
 
-        public int Count { get; set; }
+        public int Count { get { return _events.Count; } }
 
         public void AddEvent(IEvent events)
         {
@@ -25,20 +26,13 @@ namespace SailClubLibrary.Services
         public List<IEvent> GetAll()
         {
             List<IEvent> get_List = new List<IEvent>();
-            //foreach (IEvent x in _event.Values)
-            //{
-            //    get_List.Add(x);
-            //}
+            
             return _events.Values.ToList();
         }
 
-        public IEvent GetEventByDato(string dato)
+        public IEvent GetEventByDato(string events)
         {
-            return _events.GetValueOrDefault(dato);
-            //{
-            //    return _event[dato];
-            //}
-            //return null;
+            return _events.GetValueOrDefault(events);
         }
 
         public List<IEvent> AntalDeltagereTilEvent()
