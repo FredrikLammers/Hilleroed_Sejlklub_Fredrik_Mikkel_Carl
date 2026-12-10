@@ -25,7 +25,13 @@ namespace SailClubLibrary.Data
             {new SailBoat("hygge båd","1123222",1990,150,40,50,12,"I haven",BoatType.LASERJOLLE,510) },
             {new MotorBoat("Titanic","Model 1",1995,180,400,500,120,"I havet",BoatType.RIB,"5 Motor","Benzin")  }
             };
+        private static List<IEvent> _eventData = new List<IEvent>()
+        {
+            {new Event("9/4",10,"pouls føsledag") },
+            {new Event("31/10",67,"halloween") },
 
+            {"203321", new Committee("203321","222",1977, true, MemberRole.Næstformand) }
+        };
        
 
 
@@ -42,6 +48,11 @@ namespace SailClubLibrary.Data
             get { return _memberData; }
         }
         #endregion
+
+        public static List<IEvent> EventData
+        {
+            get { return _eventData; }
+        }
 
 
 
