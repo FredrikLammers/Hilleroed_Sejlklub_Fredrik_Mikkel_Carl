@@ -8,7 +8,6 @@ namespace SailClubLibrary.Models
     public class Booking 
     {
 
-
         public Booking(Member member, Boat boat,string startDato,string slutDato, bool udeAtSejle)
         {
             StartDato = slutDato;
@@ -24,7 +23,6 @@ namespace SailClubLibrary.Models
         public string Destination { get; set; }
         public Member Member { get; set; }
         public Boat Boat { get; set; }
-
 
         public override string ToString()
         {

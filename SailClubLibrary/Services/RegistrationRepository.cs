@@ -1,4 +1,5 @@
-﻿using SailClubLibrary.Interfaces;
+﻿using SailClubLibrary.Data;
+using SailClubLibrary.Interfaces;
 using SailClubLibrary.Models;
 using System;
 using System.Collections.Generic;
@@ -8,12 +9,11 @@ namespace SailClubLibrary.Services
 {
     public class RegistrationRepository : IRegistrationRepository
     {
-
         private List<Registration> _registrations;
 
-        public RegistrationRepository()
+        public RegistrationRepository()  
         {
-            
+            MockData.EventData.ToString();
         }
 
         public int Count { get { return _registrations.Count; } }
@@ -28,12 +28,12 @@ namespace SailClubLibrary.Services
 
         public List<Registration> GetAll()
         {
+           // List<Registration> regList = new List<Registration>();
+
             List<Registration> regList = new List<Registration>();
-            foreach(Registration r in _registrations)
-            {
-                regList.Add(r);
-            }
-            return regList;
+
+            return _registrations;
+           
         }
 
         public Registration GetRegistrationByNumber(int number)

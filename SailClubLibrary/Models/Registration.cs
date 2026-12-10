@@ -5,7 +5,7 @@ using System.Text;
 
 namespace SailClubLibrary.Models
 {
-    public class Registration
+    public class Registration 
     {
         public IMember Member { get; set; }
         public IEvent Event { get; set; }
