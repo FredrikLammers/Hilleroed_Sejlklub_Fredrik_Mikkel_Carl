@@ -8,7 +8,7 @@ namespace SailClubLibrary.Models
     {
 
         #region Constructor
-        public MotorBoat(string name, string model, int buildYear, double hight, double length, double wide, double weight, string status, BoatType boatType, string motorDescription, string fuel) : base(name, model, buildYear, hight, length, wide, weight, status, boatType)
+        public MotorBoat(string name, string model, int buildYear, double hight, double length, double wide, double weight, BoatType boatType, string motorDescription, string fuel) : base(name, model, buildYear, hight, length, wide, weight, boatType)
         { 
             MotorDescription = motorDescription;
             Fuel = fuel;
@@ -19,7 +19,6 @@ namespace SailClubLibrary.Models
         public string MotorDescription { get; set; }
         public string Fuel { get; set; }
         #endregion
-
 
         #region Method
         public override string ToString()

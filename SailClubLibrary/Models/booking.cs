@@ -5,9 +5,11 @@ using System.Text;
 
 namespace SailClubLibrary.Models
 {
-    public class Booking 
+    public class Booking : IBooking
     {
 
+        private int _no;
+        private static int _counter = 0;
 
         public Booking(Member member, Boat boat,string startDato,string slutDato, bool udeAtSejle)
         {
@@ -16,6 +18,7 @@ namespace SailClubLibrary.Models
             UdeAtSejle = udeAtSejle;
             Boat = boat;
             Member = member;
+            No = ++_counter;
         }
 
         public string StartDato { get; set; }
@@ -24,11 +27,17 @@ namespace SailClubLibrary.Models
         public string Destination { get; set; }
         public Member Member { get; set; }
         public Boat Boat { get; set; }
+        public int No
+        {
+            get { return _no; }
+            set { _no = value; }
+        }
 
 
         public override string ToString()
         {
-            return $"Medlem: {Member.Name}, Båd: {Boat.Name}, StartDato {StartDato}, SlutDato {SlutDato}, UdeAtSejle {UdeAtSejle}";
+            return $"{No} * Medlem: {Member.Name}, Båd: {Boat.Name}, StartDato {StartDato}, SlutDato {SlutDato}, Destination: {Destination}, UdeAtSejle {UdeAtSejle}";
         }
+
     }
 }

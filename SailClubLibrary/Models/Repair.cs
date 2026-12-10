@@ -1,11 +1,12 @@
 ﻿using SailClubLibrary.Data;
+using SailClubLibrary.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace SailClubLibrary.Models
 {
-    public class Repair
+    public class Repair : IRepair
     {
         #region Instant Field
         private static int _counter;
@@ -14,12 +15,12 @@ namespace SailClubLibrary.Models
         #endregion
 
         #region Constructor
-        public Repair(Boat boat,string description,double price,bool fix)
+        public Repair(Boat boat,string description,double price)
         {
             Boat = boat;
             Description = description;
             Price = price;
-            Fixed = fix;
+            Fixed = false;
 
             No = ++_counter;
         }
@@ -39,23 +40,14 @@ namespace SailClubLibrary.Models
             get { return _no; }
             set { _no = value; }
         }
+        
         #endregion
 
         #region Method
-        public double CalculateRepairPirce()
-        {
-            if (Fixed == true)
-            {
-                return Price = 250;
-            }
-            return Price = 0;
-        }
-
         public string ToString()
         {
             return $"{No} * {Boat.Name} - {Description}";
         }
-
         #endregion
     }
 }
