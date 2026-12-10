@@ -13,6 +13,7 @@ namespace SailClubLibrary.Interfaces
         string Destination { get; set; }
         Member Member { get; set; }
         Boat Boat { get; set; }
+        int No { get; set; }
 
         string ToString();
     }

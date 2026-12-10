@@ -21,7 +21,7 @@ namespace SailClubLibrary.Models
         #endregion
 
         #region Constructor
-        public Boat(string name, string model,int buildYear, double hight, double length, double wide, double weight,string status,BoatType boatType)
+        public Boat(string name, string model,int buildYear, double hight, double length, double wide, double weight,BoatType boatType)
         {
             Name = name;
             Model = model;
@@ -31,7 +31,7 @@ namespace SailClubLibrary.Models
             Length = length;
             Wide = wide;
             Weight = weight;
-            Status = status;
+
 
             No = ++_counter;
         }
@@ -60,7 +60,7 @@ namespace SailClubLibrary.Models
         #region Method
         public override string ToString()
         {
-            return $"{No} * {Name} - {Status} | Model: {Model} | (Højde: {Hight}, Længte: {Length}, Bredde: {Wide}, Vægt: {Weight})  Bygget: {BuildYear}";
+            return $"{No} * {Name} - {Status}| Model: {Model} | (Højde: {Hight}, Længte: {Length}, Bredde: {Wide}, Vægt: {Weight})  Bygget: {BuildYear}";
         }
         #endregion
 

@@ -16,6 +16,7 @@ namespace ConsoleMenu.Menu
 
         private BoatRepository _boatRepository = new BoatRepository();
         private MemberRepository _memberRepository = new MemberRepository();
+        private RepairRepository _repairRepository = new RepairRepository();
 
         private static string ReadChoice(string choices)
         {
@@ -122,7 +123,7 @@ namespace ConsoleMenu.Menu
                             if (bFueltype == 1) { bFuel = "Benzin"; }
                             if (bFueltype == 2) { bFuel = "Diesel"; }
                             if (bFueltype == 3) { bFuel = "El"; }
-                            IBoat newBoat = new MotorBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType, bMotorDescription, bFuel);
+                            IBoat newBoat = new MotorBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, theBoatType, bMotorDescription, bFuel);
                             _boatRepository.AddBoat(newBoat);
                         }
                         if (btype == 2)
@@ -134,7 +135,7 @@ namespace ConsoleMenu.Menu
                             bWide = 1.37;
                             bWeight = 59;
                             theBoatType = BoatType.LASERJOLLE;
-                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType,sailNo);
+                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, theBoatType,sailNo);
                             _boatRepository.AddBoat(newBoat);
                         }
                         if (btype == 3)
@@ -143,7 +144,7 @@ namespace ConsoleMenu.Menu
                             theBoatType = BoatType.FEVA;
                             Console.WriteLine("Indsæt bådens sejlnummer");
                             int sailNo = int.Parse(Console.ReadLine());
-                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType, sailNo);
+                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, theBoatType, sailNo);
                             _boatRepository.AddBoat(newBoat);
                         }
                         if (btype == 4)
@@ -151,7 +152,7 @@ namespace ConsoleMenu.Menu
                             theBoatType = BoatType.OPTIMISTJOLLE;
                             Console.WriteLine("Indsæt bådens sejlnummer");
                             int sailNo = int.Parse(Console.ReadLine());
-                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType, sailNo);
+                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, theBoatType, sailNo);
                             _boatRepository.AddBoat(newBoat);
                         }
                         if (btype == 5)
@@ -159,7 +160,7 @@ namespace ConsoleMenu.Menu
                             theBoatType = BoatType.WAYFARER;
                             Console.WriteLine("Indsæt bådens sejlnummer");
                             int sailNo = int.Parse(Console.ReadLine());
-                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType, sailNo);
+                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, theBoatType, sailNo);
                             _boatRepository.AddBoat(newBoat);
                         }
                         if (btype == 6)
@@ -167,7 +168,7 @@ namespace ConsoleMenu.Menu
                             theBoatType = BoatType.SNIPE;
                             Console.WriteLine("Indsæt bådens sejlnummer");
                             int sailNo = int.Parse(Console.ReadLine());
-                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, "I haven", theBoatType, sailNo);
+                            IBoat newBoat = new SailBoat(bName, bModel, bBuildYear, bHight, bLength, bWide, bWeight, theBoatType, sailNo);
                             _boatRepository.AddBoat(newBoat);
                         }
                             break;
@@ -200,7 +201,26 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine("Båden er nu slettet");
                         Console.WriteLine();
                         break;
-                    
+                    case "9":
+
+                        break;
+                    case "10":
+
+                        break;
+                    case "11":
+                        Console.WriteLine("----- Visning af både -----");
+                        _boatRepository.BoatOverview();
+                        Console.WriteLine("---------------------------");
+                        Console.WriteLine();
+                        Console.WriteLine("Indsæt bådens nummer der skal til rerapation");
+                        int boatNo = int.Parse(Console.ReadLine());
+                        Boat RBoat = (Boat)_boatRepository.GetBoatByNo(boatNo);
+                        Console.WriteLine("Hvor mange thing på båden er i stykker?");
+                        string rDescription = Console.ReadLine();
+                        int rPrice = 0;
+                        Repair newRepair = new Repair(RBoat, rDescription, rPrice);
+                        _repairRepository.AddRepair(newRepair);
+                        break;
 
 
 

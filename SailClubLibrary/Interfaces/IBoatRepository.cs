@@ -19,7 +19,7 @@ namespace SailClubLibrary.Interfaces
 
         IBoat GetBoatByNo(int no);
 
-        List<IBoat> ListOfChoosenBoatType(BoatType boatTyep);
+        List<IBoat> ListOfChoosenBoatType(BoatType boatType);
 
         IBoat CurretBoatStatus(int no);
 

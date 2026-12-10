@@ -2,15 +2,17 @@
 using SailClubLibrary.Services;
 using System.Collections.Concurrent;
 
-Boat b1 = new Boat("Lotte", "L1", 2010, 10, 20, 30, 40, "I haven", BoatType.LASERJOLLE);
-Boat b2 = new Boat("Gitte", "G1", 2020, 100, 200, 300, 400, "I haven", BoatType.FEVA);
-Repair r1 = new Repair(b1, "Ødlagt sejl", 0, false);
-Repair r2 = new Repair(b2, "Ødlagt ror", 0, false);
+Boat b1 = new Boat("Lotte", "L1", 2010, 10, 20, 30, 40, BoatType.LASERJOLLE);
+Boat b2 = new Boat("Gitte", "G1", 2020, 100, 200, 300, 400, BoatType.FEVA);
+Repair r1 = new Repair(b1, "Ødlagt sejl", 0);
+Repair r2 = new Repair(b2, "Ødlagt ror", 0);
+Repair r3 = new Repair(b1, "Ødlagt motor", 0);
 
 RepairRepository repairList = new RepairRepository();
 
 repairList.AddRepair(r1);
 repairList.AddRepair(r2);
+repairList.AddRepair(r3);
 
 Console.WriteLine();
 Console.WriteLine("Tester Repair SearchRepair");
@@ -29,17 +31,23 @@ Console.WriteLine();
 Console.WriteLine("Tester Repaier PrintAllRepair, after r1 is deleted");
 Console.WriteLine();
 
-repairList.DeleteRepair(r1.No);
+//repairList.DeleteRepair(r1.No);
+
+//repairList.PrintAllRepair();
+
+Console.WriteLine();
+Console.WriteLine("Tester Repaier PrintAllRepair, after r1 is fixed");
+Console.WriteLine();
+
+repairList.FixBoatByNo(r1.No);
 
 repairList.PrintAllRepair();
 
+Console.WriteLine();
+Console.WriteLine("Tester Repaier PrintAllRepair, after r1 is fixed");
+Console.WriteLine();
 
-
-
-
-
-
-
+RepairRepository boat1RepairList = repairList;
 
 
 
