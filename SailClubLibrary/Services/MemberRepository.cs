@@ -14,7 +14,7 @@ namespace SailClubLibrary.Services
         #endregion
 
         #region Properties
-        public int Count { get; set; }
+        public int Count { get { return _members.Count; } }
         #endregion
 
         #region Construktor
