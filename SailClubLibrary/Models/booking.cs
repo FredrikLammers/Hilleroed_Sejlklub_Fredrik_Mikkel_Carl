@@ -5,15 +5,17 @@ using System.Text;
 
 namespace SailClubLibrary.Models
 {
-    public class booking
+    public class Booking 
     {
 
 
-        public booking(string startdato,string slutdato, bool udeatsejle)
+        public Booking(Member member, Boat boat,string startDato,string slutDato, bool udeAtSejle)
         {
-            startdato = StartDato;
-            slutdato = SluttDato;
-            udeatsejle = UdeAtSejle;
+            StartDato = slutDato;
+            SlutDato = slutDato;
+            UdeAtSejle = udeAtSejle;
+            Boat = boat;
+            Member = member;
         }
 
         public string StartDato { get; set; }
@@ -26,7 +28,7 @@ namespace SailClubLibrary.Models
 
         public override string ToString()
         {
-            return $"StartDato {StartDato}, SlutDato {SluttDato}, UdeAtSejle {UdeAtSejle}";
+            return $"Medlem: {Member.Name}, Båd: {Boat.Name}, StartDato {StartDato}, SlutDato {SlutDato}, UdeAtSejle {UdeAtSejle}";
         }
     }
 }
