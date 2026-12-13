@@ -1,4 +1,5 @@
 ﻿using SailClubLibrary.Interfaces;
+using SailClubLibrary.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -7,29 +8,27 @@ namespace SailClubLibrary.Services
 {
     public class BookingRepository : IBookingRepository
     {
-        private Dictionary<string, IBooking> _booking;
+        private List< IBooking> _bookings;
 
-        public int Count { get { return _booking.Count; } set; }
+        public int Count { get { return _bookings.Count; } set; }
 
 
         public void Addbooking(IBooking booking)
-        {
-            throw new NotImplementedException();
-        }
-
-        public List<IBooking> FindAllBooking()
-        {
-            throw new NotImplementedException();
+        {    
+            _bookings.Add(booking);   
         }
 
         public List<IBooking> GetAll()
         {
-            throw new NotImplementedException();
+            return _bookings;
         }
 
         public void PrintAllBooking()
         {
-            throw new NotImplementedException();
+            foreach (IBooking bk in _bookings)
+            {
+                Console.WriteLine(bk.ToString());
+            }
         }
     }
 }
