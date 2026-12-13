@@ -15,9 +15,10 @@ namespace SailClubLibrary.Services
 
         public int Count { get { return _events.Count; } }
 
+
         public void AddEvent(IEvent events)
         {
-            if(GetEventByDato(events.Date) == null)
+            if(GetEventByDate(events.Date) == null)
             {
                 _events.Add(events.Date, events);
             }
@@ -26,13 +27,17 @@ namespace SailClubLibrary.Services
         public List<IEvent> GetAll()
         {
             List<IEvent> get_List = new List<IEvent>();
-            
-            return _events.Values.ToList();
+
+            return get_List;
         }
 
-        public IEvent GetEventByDato(string events)
+        public IEvent GetEventByDate(string date)
         {
-            return _events.GetValueOrDefault(events);
+            if(_events.ContainsKey(date))
+            {
+                return _events[date];
+            }
+            return null;
         }
 
         public List<IEvent> AntalDeltagereTilEvent()

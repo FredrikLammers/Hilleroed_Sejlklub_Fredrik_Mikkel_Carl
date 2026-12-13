@@ -14,7 +14,8 @@ namespace SailClubLibrary.Services
 
         public RegistrationRepository()
         {
-            _registrations = MockData.RegistrationData;
+            //_registrations = MockData.RegistrationData;
+            _registrations = new List<Registration>();
         }
 
         public int Count { get { return _registrations.Count; } }
@@ -26,8 +27,6 @@ namespace SailClubLibrary.Services
                 _registrations.Add(registration);
             }
         }
-
-        
 
         public Registration GetRegistrationByMember(IMember member)
         {
@@ -43,12 +42,10 @@ namespace SailClubLibrary.Services
 
         public void RemoveRegistration(IMember member)
         {
-            foreach(Registration r in _registrations)
+            Registration? removing = GetRegistrationByMember(member);
+            if (removing != null)
             {
-                if(GetRegistrationByMember(member) != null)
-                {
-                    _registrations.Remove(r);
-                }
+                _registrations.Remove(removing);
             }
         }
 
