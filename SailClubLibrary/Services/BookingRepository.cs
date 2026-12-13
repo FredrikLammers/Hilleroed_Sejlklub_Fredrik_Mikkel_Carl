@@ -9,8 +9,7 @@ namespace SailClubLibrary.Services
     {
         private Dictionary<string, IBooking> _booking;
 
-        public int Count { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-
+        public int Count { get { return _booking.Count; } set; }
 
 
         public void Addbooking(IBooking booking)

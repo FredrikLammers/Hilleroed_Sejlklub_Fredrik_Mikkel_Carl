@@ -9,10 +9,9 @@ namespace SailClubLibrary.Services
 {
     public class RegistrationRepository : IRegistrationRepository
     {
-
         private List<Registration> _registrations;
 
-        public RegistrationRepository()
+        public RegistrationRepository()  
         {
             //_registrations = MockData.RegistrationData;
             _registrations = new List<Registration>();

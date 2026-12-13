@@ -33,7 +33,6 @@ namespace SailClubLibrary.Models
             set { _no = value; }
         }
 
-
         public override string ToString()
         {
             return $"{No} * Medlem: {Member.Name}, Båd: {Boat.Name}, StartDato {StartDato}, SlutDato {SlutDato}, Destination: {Destination}, UdeAtSejle {UdeAtSejle}";
