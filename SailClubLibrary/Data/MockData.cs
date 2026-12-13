@@ -27,17 +27,17 @@ namespace SailClubLibrary.Data
             };
         private static Dictionary<string, IEvent> _eventData = new Dictionary<string, IEvent>()
         {
-            {"205222", new Event("2052022",10,"Pouls føselsdag") },
-            {"121212", new Event("121212",11,"Halloween fest") },
-            {"171717", new Event("171717",67,"diddy fest") },
+            {"20/5/2022", new Event("20/5/2022",10,"Pouls føselsdag") },
+            {"12/1/2012", new Event("12/1/2012",11,"Halloween fest") },
+            {"17/1/2017", new Event("17/1/2017",67,"diddy fest") },
         };
-        private static List<Registration> _registrationData =
-            new List<Registration>()
-            {
-                {new Registration(new Event("20/3", 20, "Mikkels fødselsdag"), new Member("kiki", "123456", "vej 1", 2001, MemberRole.Member), "god fødselsdag") },
-                {new Registration(new Event("21/2", 30, "Mikkels fest"), new Member("sisi", "123444", "vej 2", 2000, MemberRole.Member), "god fest") }
+        //private static List<Registration> _registrationData =
+        //    new List<Registration>()
+        //    {
+        //        {new Registration(new Event("20/3/2024", 20, "Mikkels fødselsdag"), new Member("kiki", "123456", "vej 1", 2001, MemberRole.Member), "god fødselsdag") },
+        //        {new Registration(new Event("21/2/2025", 30, "Mikkels fest"), new Member("sisi", "123444", "vej 2", 2000, MemberRole.Member), "god fest") }
 
-            };
+        //    };
 
         #endregion
 
@@ -57,10 +57,10 @@ namespace SailClubLibrary.Data
             get { return _eventData; }
         }
 
-        public static List<Registration> RegistrationData
-        {
-            get { return _registrationData; }
-        }
+        //public static List<Registration> RegistrationData
+        //{
+        //    get { return _registrationData; }
+        //}
         #endregion
 
 

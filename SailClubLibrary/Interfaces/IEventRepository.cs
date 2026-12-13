@@ -9,7 +9,7 @@ namespace SailClubLibrary.Interfaces
         int Count { get;  }
         List<IEvent> GetAll();
         void AddEvent(IEvent events);
-        IEvent GetEventByDato(string dato);
+        IEvent GetEventByDate(string dato);
         void RemoveEvent(string Dato);
         void PrintAllEvent();
         List<IEvent> FindAllEvents();
