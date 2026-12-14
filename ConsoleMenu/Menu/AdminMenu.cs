@@ -176,8 +176,14 @@ namespace ConsoleMenu.Menu
                             break;
                     case "6":
                         Console.WriteLine("Valg 6");
-
-
+                        Console.WriteLine("indtast event dato");
+                        string eDate = Console.ReadLine().ToLower();
+                        Console.WriteLine("indtast maks antal deltagere");
+                        int eMaxParticipants = int.Parse(Console.ReadLine());
+                        Console.WriteLine("indtast beskrivelse");
+                        string eDescription = Console.ReadLine();
+                        IEvent newEvent = new Event(eDate, eMaxParticipants, eDescription);
+                        _eventRepository.AddEvent(newEvent);
                         break;
                     case "7":
                         Console.WriteLine("Valg 7");
