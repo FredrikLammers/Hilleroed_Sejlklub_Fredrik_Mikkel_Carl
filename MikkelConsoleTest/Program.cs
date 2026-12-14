@@ -28,10 +28,10 @@ rRepo.AddRegistration(r1);
 rRepo.AddRegistration(r5);
 rRepo.AddRegistration(r2);
 
-rRepo.PrintAll();
-Console.WriteLine();
-rRepo.RemoveRegistration(r1.Member);
-rRepo.PrintAll();
+//rRepo.PrintAll();
+//Console.WriteLine();
+//rRepo.RemoveRegistration(r1.Member);
+//rRepo.PrintAll();
 
 Registration r3 = new Registration(e2, m1, "hej min ven");
 Registration r4 = new Registration(e2, m2, "hej min ven");
