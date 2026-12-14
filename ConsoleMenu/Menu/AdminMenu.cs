@@ -203,7 +203,7 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine("Båden er nu slettet");
                         Console.WriteLine();
                         break;
-                    case "9":
+                    case "9": 
 
                         break;
                     case "10":
