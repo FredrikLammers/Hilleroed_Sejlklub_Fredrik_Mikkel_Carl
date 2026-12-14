@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SailClubLibrary.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,12 +7,18 @@ namespace SailClubLibrary.Interfaces
 {
     public interface IBookingRepository
     {
+        #region Properties
         int Count { get; set; }
+        #endregion
+
+        #region Method
         List<IBooking> GetAll();
         void Addbooking(IBooking booking);
-        
+        Booking? GetBookingByNo(int no);
+        void DeleteBooking(int no);
+        void UpdateBooking(int bookingNo, Booking updateBooking);
         void PrintAllBooking();
         List<IBooking> FindAllBooking();
-        
+        #endregion
     }
 }

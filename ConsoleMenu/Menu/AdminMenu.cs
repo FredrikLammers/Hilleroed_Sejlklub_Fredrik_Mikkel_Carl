@@ -175,7 +175,7 @@ namespace ConsoleMenu.Menu
                             break;
                     case "6":
                         Console.WriteLine("Valg 6");
-
+                        
 
                         break;
                     case "7":

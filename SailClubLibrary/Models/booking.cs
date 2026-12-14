@@ -11,23 +11,23 @@ namespace SailClubLibrary.Models
         private int _no;
         private static int _counter = 0;
 
-        public Booking(Member member, Boat boat,DateTime startDato,DateTime slutDato, bool udeAtSejle,string destination)
+        public Booking(Member member, Boat boat,DateTime startDato,DateTime endDato, bool outAtSailing, string destination)
         {
-            StartDato = slutDato;
-            SlutDato = slutDato;
-            UdeAtSejle = udeAtSejle;
+            StartDato = startDato;
+            EndDato = endDato;
+            OutAtSailing = outAtSailing;
             Boat = boat;
             Member = member;
             No = ++_counter;
         }
 
         public DateTime StartDato { get; set; }
-        public DateTime SlutDato { get; set; }
-        public bool UdeAtSejle { get; set; }
+        public DateTime EndDato { get; set; }
+        public bool OutAtSailing { get; set; }
         public string Destination { get; set; }
         public Member Member { get; set; }
         public Boat Boat { get; set; }
-        public int bookingNumber
+        public int No
         {
             get { return _no; }
             set { _no = value; }
@@ -35,7 +35,7 @@ namespace SailClubLibrary.Models
 
         public override string ToString()
         {
-            return $"{bookingNumber} * Medlem: {Member.Name}, Båd: {Boat.Name}, StartDato {StartDato}, SlutDato {SlutDato}, Destination: {Destination}, UdeAtSejle {UdeAtSejle}";
+            return $"{No} * Medlem: {Member.Name}, Båd: {Boat.Name}, StartDato {StartDato}, SlutDato {EndDato}, Destination: {Destination}, UdeAtSejle {OutAtSailing}";
         }
 
     }

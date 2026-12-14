@@ -8,12 +8,12 @@ namespace SailClubLibrary.Interfaces
     public interface IBooking
     {
         DateTime StartDato { get; set; }
-        DateTime SlutDato { get; set; }
-        bool UdeAtSejle { get; set; }
+        DateTime EndDato { get; set; }
+        bool OutAtSailing { get; set; }
         string Destination { get; set; }
         Member Member { get; set; }
         Boat Boat { get; set; }
-        int bookingNumber { get; set; }
+        int No { get; set; }
 
         string ToString();
     }
