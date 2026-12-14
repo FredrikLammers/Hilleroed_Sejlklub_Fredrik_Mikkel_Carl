@@ -27,11 +27,11 @@ namespace SailClubLibrary.Data
             };
         private static Dictionary<string, IEvent> _eventData = new Dictionary<string, IEvent>()
         {
-            {"205522", new Event("205522",10,"Pouls føselsdag") },
-            {"121212", new Event("121212",11,"Halloween fest") },
-            {"171717", new Event("171717",67,"diddy fest") },
+            {"20/5/2022", new Event("20/5/2022",10,"Pouls føselsdag") },
+            {"12/1/2012", new Event("12/1/2012",11,"Halloween fest") },
+            {"17/1/2017", new Event("17/1/2017",67,"diddy fest") },
         };
-        
+
         #endregion
 
         #region Properties
@@ -44,13 +44,17 @@ namespace SailClubLibrary.Data
         {
             get { return _memberData; }
         }
-        #endregion
-
+        
         public static Dictionary<string ,IEvent> EventData
         {
             get { return _eventData; }
         }
 
+        //public static List<Registration> RegistrationData
+        //{
+        //    get { return _registrationData; }
+        //}
+        #endregion
 
 
     }

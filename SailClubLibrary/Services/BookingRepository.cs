@@ -8,69 +8,33 @@ namespace SailClubLibrary.Services
 {
     public class BookingRepository : IBookingRepository
     {
-        #region Instant Field
-        private Dictionary<int, Booking> _booking;
-        #endregion
+        private Dictionary<string, IBooking> _booking;
 
-        #region Constructor
-        public BookingRepository()
-        {
-            _booking = new Dictionary<int, Booking>();
-        }
-        #endregion
+        public int Count { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
         #region Properties
         public int Count { get; set; }
         #endregion
 
-        #region Method
-        public void Addbooking(Booking booking)
+
+        public void Addbooking(IBooking booking)
         {
-            if (GetBookingByNo(booking.No) == null)
-            {
-                _booking.Add(booking.No, booking);
-            }
+            throw new NotImplementedException();
         }
-        
-        public List<IBooking> FindAllBookedBookings()
+
+        public List<IBooking> FindAllBooking()
         {
-            List<IBooking> bookedBooking = new List<IBooking>();
-            foreach (IBooking b in _booking.Values)
-            {
-                if (b.Boat.Status == "Booked")
-                {
-                    bookedBooking.Add(b);
-                }
-            }
-            return bookedBooking;
+            throw new NotImplementedException();
         }
 
         public List<IBooking> GetAll()
         {
-            List<IBooking> get_List = new List<IBooking>();
-            foreach (IBooking b in _booking.Values)
-            {
-                get_List.Add(b);
-            }
-            return get_List;
+            throw new NotImplementedException();
         }
 
         public void PrintAllBooking()
         {
-            List<IBooking> list = GetAll();
-            foreach (IBooking b in _booking.Values)
-            {
-                Console.WriteLine($"{b.No} * {b.Member.Name} - {b.Member.Mobile} | {b.Boat.Name} - {b.Boat.Status} - {b.Boat.Destination} |");
-                Console.WriteLine();
-            }
-        }
-        public Booking? GetBookingByNo(int bookingNo)
-        {
-            if (_booking.ContainsKey(bookingNo))
-            {
-                return _booking[bookingNo];
-            }
-            return null;
+            throw new NotImplementedException();
         }
 
         #endregion

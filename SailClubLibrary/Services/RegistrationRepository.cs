@@ -1,4 +1,5 @@
-﻿using SailClubLibrary.Interfaces;
+﻿using SailClubLibrary.Data;
+using SailClubLibrary.Interfaces;
 using SailClubLibrary.Models;
 using System;
 using System.Collections.Generic;
@@ -8,39 +9,29 @@ namespace SailClubLibrary.Services
 {
     public class RegistrationRepository : IRegistrationRepository
     {
-
         private List<Registration> _registrations;
 
-        public RegistrationRepository()
+        public RegistrationRepository()  
         {
-            
+            //_registrations = MockData.RegistrationData;
+            _registrations = new List<Registration>();
         }
 
         public int Count { get { return _registrations.Count; } }
 
         public void AddRegistration(Registration registration)
         {
-            if(GetRegistrationByNumber(registration.Nr) == null)
+            if(GetRegistrationByMember(registration.Member) == null)
             {
                 _registrations.Add(registration);
             }
         }
 
-        public List<Registration> GetAll()
-        {
-            List<Registration> regList = new List<Registration>();
-            foreach(Registration r in _registrations)
-            {
-                regList.Add(r);
-            }
-            return regList;
-        }
-
-        public Registration GetRegistrationByNumber(int number)
+        public Registration GetRegistrationByMember(IMember member)
         {
             foreach(Registration r in _registrations)
             {
-                if(r.Nr == number)
+                if(r.Member == member)
                 {
                     return r;
                 }
@@ -48,14 +39,12 @@ namespace SailClubLibrary.Services
             return null;
         }
 
-        public void RemoveRegistration(int number)
+        public void RemoveRegistration(IMember member)
         {
-            foreach(Registration r in _registrations)
+            Registration? removing = GetRegistrationByMember(member);
+            if (removing != null)
             {
-                if(GetRegistrationByNumber(r.Nr) != null)
-                {
-                    _registrations.Remove(r);
-                }
+                _registrations.Remove(removing);
             }
         }
 
