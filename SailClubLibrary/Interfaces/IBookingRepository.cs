@@ -13,7 +13,7 @@ namespace SailClubLibrary.Interfaces
 
         #region Method
         List<IBooking> GetAll();
-        void Addbooking(IBooking booking);
+        void AddBooking(IBooking booking);
         Booking? GetBookingByNo(int no);
         void DeleteBooking(int no);
         void UpdateBooking(int bookingNo, Booking updateBooking);
