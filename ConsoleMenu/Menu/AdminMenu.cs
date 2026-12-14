@@ -11,7 +11,7 @@ namespace ConsoleMenu.Menu
 {
     public class AdminMenu
     {
-        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Slet et medlem\n\t8. Selt en båd\n\t9. Selt et event\n\t9. Book en båd\n\t10. Tilmelde sig til et event\n\t11. Send båd til reparation\n\tQ. Afslut\n\nIndtast valg:";
+        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Slet et medlem\n\t8. Slet en båd\n\t9. Slet et event\n\t9. Book en båd\n\t10. Tilmelde sig til et event\n\t11. Send båd til reparation\n\tQ. Afslut\n\nIndtast valg:";
 
 
         private BoatRepository _boatRepository = new BoatRepository();
@@ -19,6 +19,8 @@ namespace ConsoleMenu.Menu
         private RepairRepository _repairRepository = new RepairRepository();
         private BookingRepository _bookingRepository = new BookingRepository();
 
+        private EventRepository _eventRepository = new EventRepository();
+        private RegistrationRepository _registrationRepository = new RegistrationRepository();
         private static string ReadChoice(string choices)
         {
             Console.Clear();
@@ -47,8 +49,8 @@ namespace ConsoleMenu.Menu
                         break;
                     case "3":
                         Console.WriteLine("Valg 3");
-
-
+                        _eventRepository.PrintAllEvent();
+                        Console.ReadLine();
                         break;
                     case "4":
                         Console.WriteLine("Valg 4");
@@ -175,7 +177,7 @@ namespace ConsoleMenu.Menu
                             break;
                     case "6":
                         Console.WriteLine("Valg 6");
-                        
+
 
                         break;
                     case "7":
@@ -218,7 +220,22 @@ namespace ConsoleMenu.Menu
                         IBooking newBooking = new Booking(bookedMember,bookedBoat,DateTime.Now,DateTime.Now.AddHours(2),true,bookingDestination);
                         break;
                     case "10":
-
+                        Console.WriteLine("Visning af events");
+                        _eventRepository.PrintAllEvent();
+                        Console.WriteLine("-----------------------");
+                        Console.WriteLine("Visning af medlemmer");
+                        _memberRepository.PrintAllMembers();
+                        Console.WriteLine("-----------------------");
+                        Console.WriteLine("indtast datoen på eventet");
+                        string regDate = Console.ReadLine().ToLower();
+                        Event regEvent = (Event)_eventRepository.GetEventByDate(regDate);
+                        Console.WriteLine("indtast medlemmets mobil nummer");
+                        string regMobil = Console.ReadLine().ToLower();
+                        Member regMember = (Member)_memberRepository.GetMemberByMobile(regMobil);
+                        Console.WriteLine("indtast Kommentar");
+                        string regComment = Console.ReadLine().ToLower();
+                        Registration newRegistration = new Registration(regEvent, regMember, regComment);
+                        _registrationRepository.AddRegistration(newRegistration);
                         break;
                     case "11":
                         Console.WriteLine("----- Visning af både -----");
