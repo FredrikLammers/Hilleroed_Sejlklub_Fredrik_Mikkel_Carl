@@ -209,8 +209,16 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine("Båden er nu slettet");
                         Console.WriteLine();
                         break;
-                    case "9": 
-
+                    case "9":
+                        Console.WriteLine("----- Visning af Events -----");
+                        _eventRepository.PrintAllEvent();
+                        Console.WriteLine("-----------------------------");
+                        Console.WriteLine("Insæt events dato for at slette den");
+                        string date = Console.ReadLine();
+                        _eventRepository.RemoveEvent(date);
+                        Console.WriteLine();
+                        Console.WriteLine("Event er nu slette");
+                        Console.WriteLine();
                         break;
                     case "10":
                         Console.WriteLine("----- Visning af både -----");
@@ -230,6 +238,7 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine("Hvor skal du sejle hed?");
                         string bookingDestination = Console.ReadLine();
                         IBooking newBooking = new Booking(bookedMember,bookedBoat,DateTime.Now,DateTime.Now.AddHours(2),true,bookingDestination);
+                        _bookingRepository.AddBooking(newBooking);
                         break;
                     case "11":
                         Console.WriteLine("Visning af events");

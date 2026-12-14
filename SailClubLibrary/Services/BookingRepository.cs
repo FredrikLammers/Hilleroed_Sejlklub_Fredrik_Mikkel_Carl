@@ -24,7 +24,7 @@ namespace SailClubLibrary.Services
         #endregion
 
         #region Method
-        public void Addbooking(IBooking booking)
+        public void AddBooking(IBooking booking)
         {
             
             if (GetBookingByNo(booking.No) == null)
