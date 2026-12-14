@@ -31,7 +31,7 @@ namespace SailClubLibrary.Data
             {"121212", new Event("121212",11,"Halloween fest") },
             {"171717", new Event("171717",67,"diddy fest") },
         };
-
+        
         #endregion
 
         #region Properties

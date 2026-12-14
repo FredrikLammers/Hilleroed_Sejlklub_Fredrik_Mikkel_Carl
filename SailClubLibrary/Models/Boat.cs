@@ -14,10 +14,7 @@ namespace SailClubLibrary.Models
         private int _no;
         private static int _counter = 0;
 
-        private List<IBoat> _toBeRepairList;
-
-        private List<IBoat> _fixedBoatList;
-
+        
         #endregion
 
         #region Constructor
@@ -33,7 +30,7 @@ namespace SailClubLibrary.Models
             Weight = weight;
 
 
-            No = ++_counter;
+            _no = ++_counter;
         }
         #endregion
 
@@ -49,10 +46,10 @@ namespace SailClubLibrary.Models
         public int No
         {
             get { return _no; }
-            set { _no = value; }
         }
         public string Status { get; set; }
         
+        public string Destination { get; set; }
         public BoatType TheBoatType { get; set; }
 
         #endregion

@@ -40,7 +40,7 @@ namespace SailClubLibrary.Models
             get { return _no; }
             set { _no = value; }
         }
-        
+        public DateTime Date { get; }
         #endregion
 
         #region Method

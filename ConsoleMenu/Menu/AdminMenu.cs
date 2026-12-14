@@ -17,6 +17,7 @@ namespace ConsoleMenu.Menu
         private BoatRepository _boatRepository = new BoatRepository();
         private MemberRepository _memberRepository = new MemberRepository();
         private RepairRepository _repairRepository = new RepairRepository();
+        private BookingRepository _bookingRepository = new BookingRepository();
 
         private static string ReadChoice(string choices)
         {
@@ -202,7 +203,19 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine();
                         break;
                     case "9":
-
+                        Console.WriteLine("----- Visning af både -----");
+                        _boatRepository.BoatOverview();
+                        Console.WriteLine("---------------------------");
+                        Console.WriteLine("Indtast bådens nummer for at seltte den");
+                        int bBoat = int.Parse(Console.ReadLine());
+                        Boat bookedBoat = (Boat)_boatRepository.GetBoatByNo(bBoat);
+                        bookedBoat.Status = "Booked";
+                        Console.WriteLine("Indtast tlf nummer");
+                        string bTLF = Console.ReadLine();
+                        Member bookedMember = (Member)_memberRepository.GetMemberByMobile(bTLF);
+                        Console.WriteLine("Hvor skal du sejle hed?");
+                        string bookingDestination = Console.ReadLine();
+                        IBooking newBooking = new Booking(bookedMember,bookedBoat,DateTime.Now,DateTime.Now.AddHours(2),true,bookingDestination);
                         break;
                     case "10":
 

@@ -11,18 +11,19 @@ namespace SailClubLibrary.Models
         private int _no;
         private static int _counter = 0;
 
-        public Booking(Member member, Boat boat,string startDato,string slutDato, bool udeAtSejle)
+        public Booking(Member member, Boat boat,DateTime startDato,DateTime slutDato, bool udeAtSejle,string destination)
         {
             StartDato = slutDato;
             SlutDato = slutDato;
             UdeAtSejle = udeAtSejle;
             Boat = boat;
             Member = member;
+            Destination = destination;
             No = ++_counter;
         }
 
-        public string StartDato { get; set; }
-        public string SlutDato { get; set; }
+        public DateTime StartDato { get; set; }
+        public DateTime SlutDato { get; set; }
         public bool UdeAtSejle { get; set; }
         public string Destination { get; set; }
         public Member Member { get; set; }

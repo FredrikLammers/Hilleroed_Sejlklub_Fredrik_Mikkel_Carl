@@ -15,8 +15,8 @@ namespace SailClubLibrary.Interfaces
         void PrintAllRepair();
         Repair FixBoatByNo(int repairNo);
         Repair FixPartOfBoat(int repairNo);
-        //List<IRepair> ListOfRepairByBoatNo(int boatNo);
-        string ISBoatFixedByNo(int repairNo);
+        List<IRepair> ListOfRepairsForBoatNo(int boatNo);
+        string IsBoatFixedByNo(int repairNo);
         #endregion
 
     }

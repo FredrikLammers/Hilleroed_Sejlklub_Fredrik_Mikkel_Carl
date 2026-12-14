@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SailClubLibrary.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -8,10 +9,11 @@ namespace SailClubLibrary.Interfaces
     {
         int Count { get; set; }
         List<IBooking> GetAll();
-        void Addbooking(IBooking booking);
+        void Addbooking(Booking booking);
         
         void PrintAllBooking();
-        List<IBooking> FindAllBooking();
-        
+        List<IBooking> FindAllBookedBookings();
+
+        Booking? GetBookingByNo(int bookingNo);
     }
 }

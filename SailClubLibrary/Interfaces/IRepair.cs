@@ -5,7 +5,7 @@ using System.Text;
 
 namespace SailClubLibrary.Interfaces
 {
-    internal interface IRepair
+    public interface IRepair
     {
         
         #region Properties
@@ -14,7 +14,7 @@ namespace SailClubLibrary.Interfaces
         bool Fixed { get; set; }
         Boat Boat { get; set; }
         int No { get; set; }
-       
+        DateTime Date { get; }
         #endregion
 
         #region Method

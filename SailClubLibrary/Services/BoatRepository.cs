@@ -82,7 +82,6 @@ namespace SailClubLibrary.Services
             return boat;
         }
 
-
         public void BoatOverview()
         {
             Console.WriteLine();
@@ -96,7 +95,6 @@ namespace SailClubLibrary.Services
             Console.WriteLine("---------------------------------------------");
         }
 
-
         public void PrintBoatByType(string type,BoatType boat)
         {
             List<IBoat> list = ListOfChoosenBoatType(boat);
@@ -108,9 +106,6 @@ namespace SailClubLibrary.Services
                 Console.WriteLine(b.ToString());
             }
         }
-
-
-
 
         #endregion
 

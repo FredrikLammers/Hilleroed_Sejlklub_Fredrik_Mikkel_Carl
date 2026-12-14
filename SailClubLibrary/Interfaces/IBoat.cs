@@ -17,6 +17,7 @@ namespace SailClubLibrary.Interfaces
         double Weight { get; set; }
         int No { get; }
         string Status { get; set; }
+        string Destination { get; set; }
         BoatType TheBoatType { get; set; }
         
         #endregion

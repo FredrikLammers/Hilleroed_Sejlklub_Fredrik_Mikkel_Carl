@@ -1,5 +1,6 @@
 ﻿using SailClubLibrary.Models;
 using SailClubLibrary.Services;
+using SailClubLibrary.Interfaces;
 using System.Collections.Concurrent;
 
 Boat b1 = new Boat("Lotte", "L1", 2010, 10, 20, 30, 40, BoatType.LASERJOLLE);
@@ -39,16 +40,20 @@ Console.WriteLine();
 Console.WriteLine("Tester Repaier PrintAllRepair, after r1 is fixed");
 Console.WriteLine();
 
-repairList.FixBoatByNo(r1.No);
+//repairList.FixBoatByNo(r1.No);
 
 repairList.PrintAllRepair();
 
 Console.WriteLine();
-Console.WriteLine("Tester Repaier PrintAllRepair, after r1 is fixed");
+Console.WriteLine("Tester Repaier ListOfRepairsForBoatNo");
 Console.WriteLine();
 
-RepairRepository boat1RepairList = repairList;
-
+List<IRepair> b1Repairs = repairList.ListOfRepairsForBoatNo(b1.No);
+foreach (Repair r in b1Repairs)
+{
+    Console.WriteLine(r.ToString());
+    Console.WriteLine();
+}
 
 
 

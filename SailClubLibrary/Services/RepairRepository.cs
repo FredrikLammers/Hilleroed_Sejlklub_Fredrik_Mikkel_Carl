@@ -14,7 +14,7 @@ namespace SailClubLibrary.Services
 
         #region Instant Field
         private Dictionary<int,Repair> _repairs;
-        private List<IRepair> _repairParts;
+        
         #endregion
 
         #region Constructor
@@ -61,18 +61,18 @@ namespace SailClubLibrary.Services
         }
 
 
-        //public List<IRepair> IListOfRepairByBoatNo(Repair repair) // Metode : Find alle reparationer fra en bestemt båd
-        //{
-        //    List<IRepair> returnList = new List<IRepair>();
-        //    foreach (IRepair r in _repairs.Values)
-        //    {
-        //        if (r.Boat.No == repair.Boat.No)
-        //        {
-        //            returnList.Add(r);
-        //        }
-        //    }
-        //    return returnList;
-        //}
+        public List<IRepair> ListOfRepairsForBoatNo(int boatNo) // Metode : Find alle reparationer fra en bestemt båd
+        {
+            List<IRepair> returnList = new List<IRepair>();
+            foreach (IRepair r in _repairs.Values)
+            {
+                if (r.Boat.No == boatNo)
+                {
+                    returnList.Add(r);
+                }
+            }
+            return returnList;
+        }
 
         public Repair FixBoatByNo(int repairNo)
         {
@@ -91,7 +91,7 @@ namespace SailClubLibrary.Services
             return returnRepiar;
         }
 
-        public string ISBoatFixedByNo(int repairNo) // Metode: tjekker om bestemt båden er fixet , return bool
+        public string IsBoatFixedByNo(int repairNo) // Metode: tjekker om bestemt båden er fixet , return bool
         {
             Repair returnRepair = SearchRepair(repairNo);
             if (returnRepair.Fixed == true)
