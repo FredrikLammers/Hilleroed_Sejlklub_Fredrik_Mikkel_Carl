@@ -60,6 +60,7 @@ namespace SailClubLibrary.Services
             foreach (IEvent x in _events.Values)
             {
                 Console.WriteLine($"{x.ToString()}");
+                Console.WriteLine();
             }
         }
 

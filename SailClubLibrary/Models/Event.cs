@@ -32,7 +32,7 @@ namespace SailClubLibrary.Models
        
         public override string ToString()
         {
-            return $"Dato: {Date}, deltagerne {MaxParticipants}, Beskrivele {Description}, {Number} ";
+            return $"Dato: {Date}, maks antal deltagerer {MaxParticipants}, Beskrivele {Description}, {Number} ";
         }
     }
 }
