@@ -11,14 +11,13 @@ namespace ConsoleMenu.Menu
 {
     public class AdminMenu
     {
-        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Slet et medlem\n\t8. Slet en båd\n\t9. Slet et event\n\t9. Book en båd\n\t10. Tilmelde sig til et event\n\t11. Send båd til reparation\n\tQ. Afslut\n\nIndtast valg:";
+        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Slet et medlem\n\t8. Slet en båd\n\t9. Slet et event\n\t10. Book en båd\n\t11. Tilmelde sig til et event\n\t12. Send båd til reparation\n\tQ. Afslut\n\nIndtast valg:";
 
 
         private BoatRepository _boatRepository = new BoatRepository();
         private MemberRepository _memberRepository = new MemberRepository();
         private RepairRepository _repairRepository = new RepairRepository();
         private BookingRepository _bookingRepository = new BookingRepository();
-
         private EventRepository _eventRepository = new EventRepository();
         private RegistrationRepository _registrationRepository = new RegistrationRepository();
         private static string ReadChoice(string choices)
@@ -205,12 +204,19 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine();
                         break;
                     case "9":
+
+                        break;
+                    case "10":
                         Console.WriteLine("----- Visning af både -----");
                         _boatRepository.BoatOverview();
                         Console.WriteLine("---------------------------");
                         Console.WriteLine("Indtast bådens nummer for at seltte den");
                         int bBoat = int.Parse(Console.ReadLine());
                         Boat bookedBoat = (Boat)_boatRepository.GetBoatByNo(bBoat);
+                        if (bookedBoat.Status == "Booked")
+                        {
+                            ShowAdminMenu();
+                        }
                         bookedBoat.Status = "Booked";
                         Console.WriteLine("Indtast tlf nummer");
                         string bTLF = Console.ReadLine();
@@ -219,7 +225,7 @@ namespace ConsoleMenu.Menu
                         string bookingDestination = Console.ReadLine();
                         IBooking newBooking = new Booking(bookedMember,bookedBoat,DateTime.Now,DateTime.Now.AddHours(2),true,bookingDestination);
                         break;
-                    case "10":
+                    case "11":
                         Console.WriteLine("Visning af events");
                         _eventRepository.PrintAllEvent();
                         Console.WriteLine("-----------------------");
@@ -237,7 +243,7 @@ namespace ConsoleMenu.Menu
                         Registration newRegistration = new Registration(regEvent, regMember, regComment);
                         _registrationRepository.AddRegistration(newRegistration);
                         break;
-                    case "11":
+                    case "12":
                         Console.WriteLine("----- Visning af både -----");
                         _boatRepository.BoatOverview();
                         Console.WriteLine("---------------------------");
