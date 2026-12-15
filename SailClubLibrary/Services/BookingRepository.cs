@@ -108,37 +108,6 @@ namespace SailClubLibrary.Services
                 }
             }
         }
-
-        public List<IBooking> GetBookingListByDate(DateTime date)
-        {
-            List<IBooking> bookingListOfDate = new List<IBooking>();
-
-            foreach (IBooking b in _booking)
-            {
-                if (b.StartDato == date)
-                {
-                    bookingListOfDate.Add(b);
-                }
-            }
-            return bookingListOfDate;
-        }
-
-        public void DeleteSameBookingTime(DateTime startTime, DateTime endTime)
-        {
-            List<IBooking> testList = _booking;
-            foreach (IBooking b in _booking)
-            {
-                if (b.StartDato.Hour <= startTime.Hour && b.EndDato.Hour >= startTime.Hour)
-                {
-                    testList.Add(b);
-                }
-                else 
-                {
-                    throw new BookingTimeInAnotherBooking("Båden er alderade booket inde for den tid :(");
-                }
-
-            }
-        }
         #endregion
 
     }

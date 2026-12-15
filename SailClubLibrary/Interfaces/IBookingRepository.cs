@@ -20,7 +20,7 @@ namespace SailClubLibrary.Interfaces
         void PrintAllBooking();
         List<IBooking> FindAllBooking();
 
-        List<IBooking> GetBookingListByDate(DateTime date);
+        
         #endregion
     }
 }
