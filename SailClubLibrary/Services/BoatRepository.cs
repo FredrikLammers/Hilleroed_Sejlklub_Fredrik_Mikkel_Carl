@@ -103,7 +103,10 @@ namespace SailClubLibrary.Services
             Console.WriteLine();
             foreach (Boat b in list)
             {
-                Console.WriteLine(b.ToString());
+                if (b.Status != "Booked")
+                {
+                    Console.WriteLine(b.ToString());
+                }
             }
         }
 

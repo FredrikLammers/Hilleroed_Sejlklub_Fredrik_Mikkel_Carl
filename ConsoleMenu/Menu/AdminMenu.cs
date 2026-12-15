@@ -1,4 +1,5 @@
-﻿using SailClubLibrary.Interfaces;
+﻿using SailClubLibrary.Exceptions;
+using SailClubLibrary.Interfaces;
 using SailClubLibrary.Models;
 using SailClubLibrary.Services;
 using System;
@@ -43,7 +44,12 @@ namespace ConsoleMenu.Menu
                         break;
                     case "2":
                         Console.WriteLine("Valg 2");
+                        Console.WriteLine();
                         _boatRepository.BoatOverview();
+                        Console.WriteLine();
+                        Console.WriteLine("-------- Visning af booked både --------");
+                        _bookingRepository.PrintAllBooking();
+                        Console.WriteLine("----------------------------------------");
                         Console.ReadLine();
                         break;
                     case "3":
@@ -221,24 +227,30 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine();
                         break;
                     case "10":
-                        Console.WriteLine("----- Visning af både -----");
                         _boatRepository.BoatOverview();
-                        Console.WriteLine("---------------------------");
+                        Console.WriteLine();
+                        Console.WriteLine("---------- Visning af booked både -----------");
+                        _bookingRepository.PrintAllBooking();
+                        Console.WriteLine("------------------------------------------");
                         Console.WriteLine("Indtast bådens nummer for at seltte den");
                         int bBoat = int.Parse(Console.ReadLine());
                         Boat bookedBoat = (Boat)_boatRepository.GetBoatByNo(bBoat);
-                        if (bookedBoat.Status == "Booked")
-                        {
-                            ShowAdminMenu();
-                        }
-                        bookedBoat.Status = "Booked";
                         Console.WriteLine("Indtast tlf nummer");
                         string bTLF = Console.ReadLine();
                         Member bookedMember = (Member)_memberRepository.GetMemberByMobile(bTLF);
-                        Console.WriteLine("Hvor skal du sejle hed?");
+                        Console.WriteLine("Hvor skal du sejle hen?");
                         string bookingDestination = Console.ReadLine();
-                        IBooking newBooking = new Booking(bookedMember,bookedBoat,DateTime.Now,DateTime.Now.AddHours(2),true,bookingDestination);
-                        _bookingRepository.AddBooking(newBooking);
+                        bookedBoat.Status = "Booked";
+                        try
+                        {
+                            IBooking newBooking = new Booking(bookedMember, bookedBoat, DateTime.Now, DateTime.Now.AddHours(2), true, bookingDestination);
+                            _bookingRepository.AddBooking(newBooking);
+                        }
+                        catch (BookingTimeInAnotherBooking ex)
+                        {
+                            Console.WriteLine($"Fail: " + ex.Message);
+                            Console.ReadLine();
+                        }
                         break;
                     case "11":
                         Console.WriteLine("Visning af events");
