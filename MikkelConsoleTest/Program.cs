@@ -25,20 +25,19 @@ Registration r5 = new Registration(e1, m2, "hej min ven");
 IRegistrationRepository rRepo = new RegistrationRepository();
 
 rRepo.AddRegistration(r1);
-rRepo.AddRegistration(r5);
 rRepo.AddRegistration(r2);
+rRepo.AddRegistration(r5);
 
-//rRepo.PrintAll();
-//Console.WriteLine();
+rRepo.PrintAll();
+Console.WriteLine();
 //rRepo.RemoveRegistration(r1.Member);
-//rRepo.PrintAll();
+rRepo.PrintAll();
 
 Registration r3 = new Registration(e2, m1, "hej min ven");
 Registration r4 = new Registration(e2, m2, "hej min ven");
-IRegistrationRepository rrRepo = new RegistrationRepository();
 
-rrRepo.AddRegistration(r3);
-rrRepo.AddRegistration(r4);
+rRepo.AddRegistration(r3);
+rRepo.AddRegistration(r4);
 
 Console.WriteLine();
-rrRepo.PrintAll();
+rRepo.PrintAll();

@@ -5,7 +5,7 @@ using System.Text;
 
 namespace SailClubLibrary.Models
 {
-    public class Registration 
+    public class Registration : IRegistration
     {
         public IMember Member { get; set; }
         public IEvent Event { get; set; }
@@ -23,7 +23,7 @@ namespace SailClubLibrary.Models
 
         public override string ToString()
         {
-            return $" {Member.Name} har tilmeldt sig til event nr. {Event.Number} (Kommentar '{Comment}') ";
+            return $"den {Nr}. {Member.Name} har tilmeldt sig til event nr. {Event.Number} (Kommentar '{Comment}') ";
         }
 
     }
