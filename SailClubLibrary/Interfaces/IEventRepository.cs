@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SailClubLibrary.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -9,9 +10,11 @@ namespace SailClubLibrary.Interfaces
         int Count { get;  }
         List<IEvent> GetAll();
         void AddEvent(IEvent events);
-        IEvent GetEventByDate(string dato);
-        void RemoveEvent(string Dato);
+        List <IEvent> GetEventByDate(string dato);
         void PrintAllEvent();
+        IEvent FindEvent(int number);
+        IEvent GetEventbynumber(int number);
+        void RemoveEvent(int number);
         List<IEvent> FindAllEvents();
     }
 }

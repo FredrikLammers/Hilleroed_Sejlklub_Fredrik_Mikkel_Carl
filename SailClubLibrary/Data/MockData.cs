@@ -25,11 +25,11 @@ namespace SailClubLibrary.Data
             {new SailBoat("hygge båd","1123222",1990,150,40,50,12,BoatType.LASERJOLLE,510) },
             {new MotorBoat("Titanic","Model 1",1995,180,400,500,120,BoatType.RIB,"5 Motor","Benzin")  }
             };
-        private static Dictionary<string, IEvent> _eventData = new Dictionary<string, IEvent>()
+        private static List<IEvent> _eventData = new List<IEvent>()
         {
-            {"20/5/2022", new Event("20/5/2022",10,"Pouls føselsdag") },
-            {"12/1/2012", new Event("12/1/2012",11,"Halloween fest") },
-            {"17/1/2017", new Event("17/1/2017",67,"diddy fest") },
+            {new Event("20/5/2022",10,"Pouls føselsdag") },
+            {new Event("12/1/2012",11,"Halloween fest") },
+            {new Event("17/1/2017",67,"sjel fest") },
         };
 
         #endregion
@@ -45,7 +45,7 @@ namespace SailClubLibrary.Data
             get { return _memberData; }
         }
         
-        public static Dictionary<string ,IEvent> EventData
+        public static List<IEvent> EventData
         {
             get { return _eventData; }
         }
