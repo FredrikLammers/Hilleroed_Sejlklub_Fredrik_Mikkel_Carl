@@ -21,9 +21,10 @@ namespace SailClubLibrary.Services
 
         public void AddRegistration(IRegistration registration)
         {
-            
-            _registrations.Add(registration);
-            
+            if(GetRegistrationByMember(registration.Member.Mobile) == null)
+            {
+                _registrations.Add(registration);
+            }
         }
 
         public IRegistration GetRegistrationByMember(string mobile)
@@ -38,9 +39,9 @@ namespace SailClubLibrary.Services
             return null;
         }
 
-        public void RemoveRegistration(IMember member)
+        public void RemoveRegistration(string mobile)
         {
-            IRegistration? removing = GetRegistrationByMember(member);
+            IRegistration? removing = GetRegistrationByMember(mobile);
             if (removing != null)
             {
                 _registrations.Remove(removing);

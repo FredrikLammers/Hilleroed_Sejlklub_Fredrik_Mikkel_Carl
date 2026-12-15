@@ -30,7 +30,7 @@ rRepo.AddRegistration(r5);
 
 rRepo.PrintAll();
 Console.WriteLine();
-//rRepo.RemoveRegistration(r1.Member);
+rRepo.RemoveRegistration(r1.Member.Mobile);
 rRepo.PrintAll();
 
 Registration r3 = new Registration(e2, m1, "hej min ven");
