@@ -248,7 +248,7 @@ namespace ConsoleMenu.Menu
                         }
                         catch (BookingTimeInAnotherBooking ex)
                         {
-                            Console.WriteLine($"Fail: " + ex.Message);
+                            Console.WriteLine($"Fejl: " + ex.Message);
                             Console.ReadLine();
                         }
                         break;
@@ -260,7 +260,7 @@ namespace ConsoleMenu.Menu
                         _memberRepository.PrintAllMembers();
                         Console.WriteLine("-----------------------");
                         Console.WriteLine("indtast datoen på eventet");
-                        string regDate = Console.ReadLine().ToLower();
+                        string regDate = Console.ReadLine();
                         //Event regEvent = (Event)_eventRepository.GetEventByDate(regDate);
                         Console.WriteLine("indtast medlemmets mobil nummer");
                         string regMobil = Console.ReadLine().ToLower();
@@ -290,12 +290,30 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine("-------------------------------------------------------");
                         Console.WriteLine("Indsæt bookings nummer");
                         int bNo = int.Parse(Console.ReadLine());
-                        Booking bookingToBeRemoved = _bookingRepository.GetBookingByNo(bNo);
-                        bookingToBeRemoved.Boat.Status = "I harven ";
-                        _bookingRepository.DeleteBooking(bookingToBeRemoved.No);
-                        Console.WriteLine();
-                        Console.WriteLine("Booking er nu slette");
-                        Console.ReadLine();
+                        try
+                        {
+                            Booking bookingToBeRemoved = _bookingRepository.GetBookingByNo(bNo);
+                            if (bookingToBeRemoved != null)
+                            {
+                                bookingToBeRemoved.Boat.Status = "I havnen ";
+                                _bookingRepository.DeleteBooking(bookingToBeRemoved.No);
+                                Console.WriteLine();
+                                Console.WriteLine("Booking er nu slette");
+                                Console.ReadLine();
+                            }
+                            else
+                            {
+                                Console.WriteLine("Det ønsket booking nummer findes ikke");
+                                Console.ReadLine();
+                            }
+
+                        }
+                        catch (DeleteNonExistingBooking ex)
+                        {
+                            Console.WriteLine($"Fejl: " + ex.Message);
+                            Console.ReadLine();
+                        }
+                        
                         break;
 
 
