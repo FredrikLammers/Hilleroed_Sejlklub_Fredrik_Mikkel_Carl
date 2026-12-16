@@ -19,22 +19,22 @@ IEventRepository eRepo = new EventRepository();
 eRepo.AddEvent(e1);
 eRepo.AddEvent(e2);
 
-Registration r1 = new Registration(e1, m1, "hej min ven");
-Registration r2 = new Registration(e1, m2, "hej min ven");
-Registration r5 = new Registration(e1, m2, "hej min ven");
+Registration r1 = new Registration(e1, m1, "hej");
+Registration r2 = new Registration(e1, m2, "ven");
+Registration r5 = new Registration(e1, m2, "min");
 IRegistrationRepository rRepo = new RegistrationRepository();
 
 rRepo.AddRegistration(r1);
 rRepo.AddRegistration(r2);
 rRepo.AddRegistration(r5);
 
-rRepo.PrintAll();
-Console.WriteLine();
-rRepo.RemoveRegistration(r1.Member.Mobile);
+//rRepo.PrintAll();
+//Console.WriteLine();
+//rRepo.RemoveRegistration(r2.Member.Mobile);
 rRepo.PrintAll();
 
-Registration r3 = new Registration(e2, m1, "hej min ven");
-Registration r4 = new Registration(e2, m2, "hej min ven");
+Registration r3 = new Registration(e2, m1, "hej ven");
+Registration r4 = new Registration(e2, m2, "hej tand ven");
 
 rRepo.AddRegistration(r3);
 rRepo.AddRegistration(r4);

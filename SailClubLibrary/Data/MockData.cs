@@ -27,9 +27,10 @@ namespace SailClubLibrary.Data
             };
         private static List<IEvent> _eventData = new List<IEvent>()
         {
-            {new Event("20/5/2022",10,"Pouls føselsdag") },
-            {new Event("12/1/2012",11,"Halloween fest") },
-            {new Event("17/1/2017",67,"sjel fest") },
+            {new Event("20/5/2027",10,"Pouls føselsdag") },
+            {new Event("12/1/2027",11,"Halloween fest") },
+            {new Event("17/1/2027",67,"sjel fest") },
+            {new Event("17/7/2027",55,"grill fest") }
         };
 
         #endregion
@@ -55,7 +56,5 @@ namespace SailClubLibrary.Data
         //    get { return _registrationData; }
         //}
         #endregion
-
-
     }
 }

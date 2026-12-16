@@ -52,7 +52,6 @@ namespace SailClubLibrary.Services
                     bookedBookings.Add(b);
                 }
             }
-
             return bookedBookings;
         }
 
@@ -73,7 +72,6 @@ namespace SailClubLibrary.Services
                 Console.WriteLine($"{b.No} * {b.Boat.Name} - {b.Boat.Model} : {b.Member.Name} - {b.Member.Mobile} | {b.Destination} | ({b.StartDato} - {b.EndDato})");
                 Console.WriteLine();
             }
-
         }
 
         public Booking? GetBookingByNo(int no)
