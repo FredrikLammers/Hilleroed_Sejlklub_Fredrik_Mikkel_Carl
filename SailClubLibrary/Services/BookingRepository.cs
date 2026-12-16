@@ -1,21 +1,24 @@
-﻿using SailClubLibrary.Interfaces;
+﻿using SailClubLibrary.Exceptions;
+using SailClubLibrary.Interfaces;
 using SailClubLibrary.Models;
 using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 
 namespace SailClubLibrary.Services
 {
     public class BookingRepository : IBookingRepository
     {
+        
         #region Instant Field
-        private Dictionary<int, IBooking> _booking;
+        private List<IBooking> _booking;
         #endregion
 
         #region Constructor
         public BookingRepository()
         {
-            _booking = new Dictionary<int, IBooking>(); 
+            _booking = new List<IBooking>(); 
         }
         #endregion
 
@@ -26,35 +29,36 @@ namespace SailClubLibrary.Services
         #region Method
         public void AddBooking(IBooking booking)
         {
-            
-            if (GetBookingByNo(booking.No) == null)
+            GetBookingByNo(booking.Boat.No);
+            foreach (IBooking b in _booking)
             {
-                _booking.Add(booking.No,booking);
-                booking.Boat.Status = "Booked ";
-                booking.OutAtSailing = true;
+                if (b.Boat.No == booking.Boat.No && b.Boat.Status == "Booked")
+                {
+                    throw new BookingTimeInAnotherBooking("Båden er alderade booket");
+                }
             }
-
-
+            _booking.Add(booking);
+            booking.Boat.Status = "Booked ";
+            booking.OutAtSailing = true;
         }
 
         public List<IBooking> FindAllBooking()
         {
             List<IBooking> bookedBookings = new List<IBooking>();
-            foreach (IBooking b in _booking.Values)
+            foreach (IBooking b in _booking)
             {
                 if (b.OutAtSailing == true)
                 {
                     bookedBookings.Add(b);
                 }
             }
-
             return bookedBookings;
         }
 
         public List<IBooking> GetAll()
         {
             List<IBooking> getList = new List<IBooking>();
-            foreach (IBooking b in _booking.Values)
+            foreach (IBooking b in _booking)
             {
                 getList.Add(b);
             }
@@ -63,17 +67,16 @@ namespace SailClubLibrary.Services
 
         public void PrintAllBooking()
         {
-            foreach(IBooking b in _booking.Values)
+            foreach(IBooking b in _booking)
             {
-                Console.WriteLine($"{b.No} * {b.Boat.No} - {b.Boat.Model} : {b.Member.Name} - {b.Member.Mobile}");
+                Console.WriteLine($"{b.No} * {b.Boat.Name} - {b.Boat.Model} : {b.Member.Name} - {b.Member.Mobile} | {b.Destination} | ({b.StartDato} - {b.EndDato})");
                 Console.WriteLine();
             }
-
         }
 
         public Booking? GetBookingByNo(int no)
         {
-            foreach (Booking b in _booking.Values)
+            foreach (Booking b in _booking)
             {
                 if (b.No == no)
                 {
@@ -85,9 +88,10 @@ namespace SailClubLibrary.Services
 
         public void DeleteBooking(int no)
         {
-            if (_booking.ContainsKey(no) != null)
+            IBooking bookingToBeRemoved = GetBookingByNo(no);
+            if (bookingToBeRemoved != null)
             {
-                _booking.Remove(no);
+                _booking.Remove(bookingToBeRemoved);
             }
         }
 

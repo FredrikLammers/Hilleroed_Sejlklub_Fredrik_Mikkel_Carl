@@ -85,14 +85,14 @@ namespace SailClubLibrary.Services
         public void BoatOverview()
         {
             Console.WriteLine();
-            Console.WriteLine("---------- Hillerød Sejlklubs Både ----------");
+            Console.WriteLine("--------------- Hillerød Sejlklubs Både ---------------");
             PrintBoatByType("Motorbåde - Rib",BoatType.RIB);
             PrintBoatByType("Laser-joller", BoatType.LASERJOLLE);
             PrintBoatByType("Feva", BoatType.FEVA);
             PrintBoatByType("Optimistjolle", BoatType.OPTIMISTJOLLE);
             PrintBoatByType("Wayfarer", BoatType.WAYFARER);
             PrintBoatByType("Snipe", BoatType.SNIPE);
-            Console.WriteLine("---------------------------------------------");
+            Console.WriteLine("-------------------------------------------------------");
         }
 
         public void PrintBoatByType(string type,BoatType boat)
@@ -103,7 +103,10 @@ namespace SailClubLibrary.Services
             Console.WriteLine();
             foreach (Boat b in list)
             {
-                Console.WriteLine(b.ToString());
+                if (b.Status != "Booked")
+                {
+                    Console.WriteLine(b.ToString());
+                }
             }
         }
 

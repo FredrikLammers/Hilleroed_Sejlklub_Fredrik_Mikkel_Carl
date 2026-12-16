@@ -1,4 +1,5 @@
-﻿using SailClubLibrary.Interfaces;
+﻿using SailClubLibrary.Exceptions;
+using SailClubLibrary.Interfaces;
 using SailClubLibrary.Models;
 using SailClubLibrary.Services;
 using System;
@@ -11,7 +12,7 @@ namespace ConsoleMenu.Menu
 {
     public class AdminMenu
     {
-        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Slet et medlem\n\t8. Slet en båd\n\t9. Slet et event\n\t10. Book en båd\n\t11. Tilmelde sig til et event\n\t12. Send båd til reparation\n\tQ. Afslut\n\nIndtast valg:";
+        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Slet et medlem\n\t8. Slet en båd\n\t9. Slet et event\n\t10. Book en båd\n\t11. Tilmelde sig til et event\n\t12. Send båd til reparation\n\t13. Slet en booking\n\tQ. Afslut\n\nIndtast valg:";
 
 
         private BoatRepository _boatRepository = new BoatRepository();
@@ -43,7 +44,12 @@ namespace ConsoleMenu.Menu
                         break;
                     case "2":
                         Console.WriteLine("Valg 2");
+                        Console.WriteLine();
                         _boatRepository.BoatOverview();
+                        Console.WriteLine();
+                        Console.WriteLine("--------------- Visning af booked både ----------------");
+                        _bookingRepository.PrintAllBooking();
+                        Console.WriteLine("-------------------------------------------------------");
                         Console.ReadLine();
                         break;
                     case "3":
@@ -213,32 +219,38 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine("----- Visning af Events -----");
                         _eventRepository.PrintAllEvent();
                         Console.WriteLine("-----------------------------");
-                        Console.WriteLine("Insæt events dato for at slette den");
-                        string date = Console.ReadLine();
+                        Console.WriteLine("Insæt events nummer for at slette den");
+                        int date = int.Parse(Console.ReadLine());
                         _eventRepository.RemoveEvent(date);
                         Console.WriteLine();
                         Console.WriteLine("Event er nu slette");
                         Console.WriteLine();
                         break;
                     case "10":
-                        Console.WriteLine("----- Visning af både -----");
                         _boatRepository.BoatOverview();
-                        Console.WriteLine("---------------------------");
+                        Console.WriteLine();
+                        Console.WriteLine("--------------- Visning af booked både ----------------");
+                        _bookingRepository.PrintAllBooking();
+                        Console.WriteLine("-------------------------------------------------------");
                         Console.WriteLine("Indtast bådens nummer for at seltte den");
                         int bBoat = int.Parse(Console.ReadLine());
                         Boat bookedBoat = (Boat)_boatRepository.GetBoatByNo(bBoat);
-                        if (bookedBoat.Status == "Booked")
-                        {
-                            ShowAdminMenu();
-                        }
-                        bookedBoat.Status = "Booked";
                         Console.WriteLine("Indtast tlf nummer");
                         string bTLF = Console.ReadLine();
                         Member bookedMember = (Member)_memberRepository.GetMemberByMobile(bTLF);
-                        Console.WriteLine("Hvor skal du sejle hed?");
+                        Console.WriteLine("Hvor skal du sejle hen?");
                         string bookingDestination = Console.ReadLine();
-                        IBooking newBooking = new Booking(bookedMember,bookedBoat,DateTime.Now,DateTime.Now.AddHours(2),true,bookingDestination);
-                        _bookingRepository.AddBooking(newBooking);
+                        bookedBoat.Status = "Booked";
+                        try
+                        {
+                            IBooking newBooking = new Booking(bookedMember, bookedBoat, DateTime.Now, DateTime.Now.AddHours(2), true, bookingDestination);
+                            _bookingRepository.AddBooking(newBooking);
+                        }
+                        catch (BookingTimeInAnotherBooking ex)
+                        {
+                            Console.WriteLine($"Fail: " + ex.Message);
+                            Console.ReadLine();
+                        }
                         break;
                     case "11":
                         
@@ -257,7 +269,19 @@ namespace ConsoleMenu.Menu
                         Repair newRepair = new Repair(RBoat, rDescription, rPrice);
                         _repairRepository.AddRepair(newRepair);
                         break;
-
+                    case "13":
+                        Console.WriteLine("--------------- Visning af booked både ----------------");
+                        _bookingRepository.PrintAllBooking();
+                        Console.WriteLine("-------------------------------------------------------");
+                        Console.WriteLine("Indsæt bookings nummer");
+                        int bNo = int.Parse(Console.ReadLine());
+                        Booking bookingToBeRemoved = _bookingRepository.GetBookingByNo(bNo);
+                        bookingToBeRemoved.Boat.Status = "I harven ";
+                        _bookingRepository.DeleteBooking(bookingToBeRemoved.No);
+                        Console.WriteLine();
+                        Console.WriteLine("Booking er nu slette");
+                        Console.ReadLine();
+                        break;
 
 
                 }
