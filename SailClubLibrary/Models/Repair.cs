@@ -8,6 +8,7 @@ namespace SailClubLibrary.Models
 {
     public class Repair : IRepair
     {
+        
         #region Instant Field
         private static int _counter;
         private int _no;
@@ -49,5 +50,6 @@ namespace SailClubLibrary.Models
             return $"{No} * {Boat.Name} - {Description}";
         }
         #endregion
+
     }
 }

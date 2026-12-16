@@ -8,7 +8,7 @@ namespace SailClubLibrary.Interfaces
     public interface IRepairRepository
     {
 
-        #region
+        #region Method
         void AddRepair(Repair repair);
         Repair? SearchRepair(int repairNo);
         void DeleteRepair(int repairNo);

@@ -7,6 +7,8 @@ namespace SailClubLibrary.Interfaces
 {
     public interface IBooking
     {
+
+        #region Properties
         DateTime StartDato { get; set; }
         DateTime EndDato { get; set; }
         bool OutAtSailing { get; set; }
@@ -14,7 +16,11 @@ namespace SailClubLibrary.Interfaces
         Member Member { get; set; }
         Boat Boat { get; set; }
         int No { get; set; }
+        #endregion
 
+        #region Mothod
         string ToString();
+        #endregion
+
     }
 }

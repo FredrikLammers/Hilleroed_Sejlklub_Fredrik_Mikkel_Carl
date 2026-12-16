@@ -7,6 +7,7 @@ namespace SailClubLibrary.Interfaces
 {
     public interface IBoat
     {
+        
         #region Properties
         string Name { get; set; }
         string Model { get; set; }
