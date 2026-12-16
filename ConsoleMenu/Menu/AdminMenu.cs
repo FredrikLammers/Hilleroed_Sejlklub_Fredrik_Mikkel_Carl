@@ -241,22 +241,7 @@ namespace ConsoleMenu.Menu
                         _bookingRepository.AddBooking(newBooking);
                         break;
                     case "11":
-                        Console.WriteLine("Visning af events");
-                        _eventRepository.PrintAllEvent();
-                        Console.WriteLine("-----------------------");
-                        Console.WriteLine("Visning af medlemmer");
-                        _memberRepository.PrintAllMembers();
-                        Console.WriteLine("-----------------------");
-                        Console.WriteLine("indtast datoen på eventet");
-                        string regDate = Console.ReadLine().ToLower();
-                        Event regEvent = (Event)_eventRepository.GetEventByDate(regDate);
-                        Console.WriteLine("indtast medlemmets mobil nummer");
-                        string regMobil = Console.ReadLine().ToLower();
-                        Member regMember = (Member)_memberRepository.GetMemberByMobile(regMobil);
-                        Console.WriteLine("indtast Kommentar");
-                        string regComment = Console.ReadLine().ToLower();
-                        Registration newRegistration = new Registration(regEvent, regMember, regComment);
-                        _registrationRepository.AddRegistration(newRegistration);
+                        
                         break;
                     case "12":
                         Console.WriteLine("----- Visning af både -----");
