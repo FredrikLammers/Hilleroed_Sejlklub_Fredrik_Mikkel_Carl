@@ -1,5 +1,4 @@
-﻿using SailClubLibrary.Interfaces;
-using SailClubLibrary.Models;
+﻿using SailClubLibrary.Models;
 using SailClubLibrary.Services;
 
 
@@ -21,8 +20,8 @@ eventRepository.AddEvent(evt4);
 eventRepository.PrintAllEvent();
 Console.WriteLine();
 
-//eventRepository.RemoveEvent("31/10/2027");
-//eventRepository.RemoveEvent(evt1.Date);
+eventRepository.RemoveEvent(10);
+eventRepository.RemoveEvent(evt1.Number);
 
 eventRepository.PrintAllEvent();
 Console.WriteLine();
@@ -51,7 +50,7 @@ Console.WriteLine();
 Console.WriteLine("---------------------------");
 
 Registration rg1 = new Registration(evt3, mb1, "palle");
-Registration rg2 = new Registration(evt4, mb3, "god fest");
+Registration rg2 = new Registration(evt4, mb3, "Jesper");
 
 RegistrationRepository registrationRepository = new RegistrationRepository();
 
