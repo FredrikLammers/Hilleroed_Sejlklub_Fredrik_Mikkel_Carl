@@ -45,19 +45,10 @@ namespace SailClubLibrary.Services
             return geteventsbydate;
         }
         
-        //ikke sikker på at den virker. 
-        public int AntalDeltagereTilEvent(int number)
-        {
-            int AntalTilevent = 0;
-            foreach(Event evt in _events)
-            {
-                if(evt.Number == number)
-                {
-                    AntalTilevent = AntalTilevent+1;
-                }
-            }
-            return AntalTilevent;
-        }
+
+
+         
+       
 
         public IEvent FindEvent(int number)
         {

@@ -12,6 +12,7 @@ namespace SailClubLibrary.Interfaces
         void AddRegistration(IRegistration registration);
         IRegistration GetRegistrationByMember(string mobile);
         void RemoveRegistration(string mobile);
+        bool GetRegistrationExists(IEvent events, IMember member);
         void PrintAll();
     }
 }
