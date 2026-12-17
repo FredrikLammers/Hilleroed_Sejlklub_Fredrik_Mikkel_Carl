@@ -4,6 +4,8 @@ namespace SailClubLibrary.Models
 {
     public class Event : IEvent
     {
+        //List<Registration> _registarionpatisions;
+
         private int _maxParticipants;
         private int _number;
         private static int _counter;
