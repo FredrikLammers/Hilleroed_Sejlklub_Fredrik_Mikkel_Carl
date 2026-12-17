@@ -23,7 +23,7 @@ namespace SailClubLibrary.Models
 
         public override string ToString()
         {
-            return $"den {Nr}. {Member.Name} har tilmeldt sig til event nr. {Event.Number} (Kommentar '{Comment}') ";
+            return $"{Member.Name} har tilmeldt sig til event nr. {Event.Number} (Kommentar '{Comment}') ";
         }
 
     }

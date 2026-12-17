@@ -55,6 +55,10 @@ namespace ConsoleMenu.Menu
                     case "3":
                         Console.WriteLine("Valg 3");
                         _eventRepository.PrintAllEvent();
+                        Console.WriteLine();
+                        Console.WriteLine("----------- Visning af tilmeldte medlemmer ------------");
+                        _registrationRepository.PrintAll();
+                        Console.WriteLine("-------------------------------------------------------");
                         Console.ReadLine();
                         break;
                     case "4":
