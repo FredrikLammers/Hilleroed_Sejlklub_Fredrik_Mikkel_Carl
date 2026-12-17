@@ -65,9 +65,9 @@ namespace SailClubLibrary.Services
         public int AntalDeltagereTilEvent(int number)
         {
             int AntalTilevent = 0;
-            foreach (Registration evt in _registrations)
+            foreach (Registration reg in _registrations)
             {
-                if (evt.Nr == number)
+                if (reg.Event.Number == number)
                 {
                     AntalTilevent = AntalTilevent + 1;
                 }

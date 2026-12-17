@@ -50,7 +50,12 @@ Console.WriteLine();
 Console.WriteLine("---------------------------");
 
 Registration rg1 = new Registration(evt3, mb1, "palle");
+
+
+
 Registration rg2 = new Registration(evt4, mb3, "Jesper");
+
+
 
 RegistrationRepository registrationRepository = new RegistrationRepository();
 
