@@ -37,7 +37,7 @@ namespace SailClubLibrary.Services
 
         public Repair? SearchRepair(int repairNo)
         {
-            if (_repairs.ContainsKey(repairNo))
+            if (_repairs.ContainsKey(repairNo)==null)  
             {
                 return _repairs[repairNo];
             }
@@ -104,15 +104,6 @@ namespace SailClubLibrary.Services
             }
 
         }
-
-        
-
-        
-
-        //
-
-
-
 
         #endregion
 

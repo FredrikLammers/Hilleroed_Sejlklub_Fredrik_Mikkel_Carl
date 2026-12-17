@@ -194,7 +194,7 @@ namespace ConsoleMenu.Menu
                     case "7":
                         Console.WriteLine("Valg 7");
                         Console.WriteLine("---Visning-af-medlemmer---");
-                        _memberRepository.PrintAllMembers();
+                        _memberRepository.MemberList();
                         Console.WriteLine("--------------------------");
                         Console.WriteLine("Indtast medlemmets Tlf.Nr for at slette dem");
                         string rMobil = Console.ReadLine().ToLower();
@@ -248,12 +248,29 @@ namespace ConsoleMenu.Menu
                         }
                         catch (BookingTimeInAnotherBooking ex)
                         {
-                            Console.WriteLine($"Fail: " + ex.Message);
+                            Console.WriteLine($"Fejl: " + ex.Message);
                             Console.ReadLine();
                         }
                         break;
                     case "11":
-                        
+                        Console.WriteLine("-------Visning af events-------");
+                        _eventRepository.PrintAllEvent();
+                        Console.WriteLine("-------------------------------");
+                        Console.WriteLine("-------Visning af medlemmer-------");
+                        _memberRepository.MemberList();
+                        Console.WriteLine("-------------------------------");
+                        Console.WriteLine("indtast event nummer");
+                        int rEventNr = int.Parse(Console.ReadLine());
+                        Event regEvent = (Event)_eventRepository.GetEventbynumber(rEventNr);
+                        Console.WriteLine("indtast medlemmer mobil nummer");
+                        string regMobil = Console.ReadLine().ToLower();
+                        Member regMember = (Member)_memberRepository.GetMemberByMobile(regMobil);
+                        Console.WriteLine("indtast kommentar eller lad det forblive blankt");
+                        string regComment = Console.ReadLine().ToLower();
+                        IRegistration newRegistration = new Registration(regEvent, regMember, regComment);
+                        _registrationRepository.AddRegistration(newRegistration);
+                        Console.WriteLine("tilmelding lavet");
+                        Console.ReadLine();
                         break;
                     case "12":
                         Console.WriteLine("----- Visning af både -----");
@@ -275,12 +292,30 @@ namespace ConsoleMenu.Menu
                         Console.WriteLine("-------------------------------------------------------");
                         Console.WriteLine("Indsæt bookings nummer");
                         int bNo = int.Parse(Console.ReadLine());
-                        Booking bookingToBeRemoved = _bookingRepository.GetBookingByNo(bNo);
-                        bookingToBeRemoved.Boat.Status = "I harven ";
-                        _bookingRepository.DeleteBooking(bookingToBeRemoved.No);
-                        Console.WriteLine();
-                        Console.WriteLine("Booking er nu slette");
-                        Console.ReadLine();
+                        try
+                        {
+                            Booking bookingToBeRemoved = _bookingRepository.GetBookingByNo(bNo);
+                            if (bookingToBeRemoved != null)
+                            {
+                                bookingToBeRemoved.Boat.Status = "I havnen ";
+                                _bookingRepository.DeleteBooking(bookingToBeRemoved.No);
+                                Console.WriteLine();
+                                Console.WriteLine("Booking er nu slette");
+                                Console.ReadLine();
+                            }
+                            else
+                            {
+                                Console.WriteLine("Det ønsket booking nummer findes ikke");
+                                Console.ReadLine(); //
+                            }
+
+                        }
+                        catch (DeleteNonExistingBooking ex)
+                        {
+                            Console.WriteLine($"Fejl: " + ex.Message);
+                            Console.ReadLine();
+                        }
+                        
                         break;
 
 

@@ -89,7 +89,11 @@ namespace SailClubLibrary.Services
         public void DeleteBooking(int no)
         {
             IBooking bookingToBeRemoved = GetBookingByNo(no);
-            if (bookingToBeRemoved != null)
+            if (_booking == null || bookingToBeRemoved == null)
+            {
+                throw new DeleteNonExistingBooking("Denne bookining finds ikke :)");
+            }
+            else
             {
                 _booking.Remove(bookingToBeRemoved);
             }
