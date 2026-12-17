@@ -12,7 +12,7 @@ namespace ConsoleMenu.Menu
 {
     public class AdminMenu
     {
-        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Slet et medlem\n\t8. Slet en båd\n\t9. Slet et event\n\t10. Book en båd\n\t11. Tilmelde sig til et event\n\t12. Send båd til reparation\n\t13. Slet en booking\n\tQ. Afslut\n\nIndtast valg:";
+        private static string mainMenuChoices = "\t1. Vis alle medlemmer\n\t2. Vis alle både og bookinger\n\t3. Vis alle events\n\t4. Opret medlem\n\t5. Opret båd\n\t6. Lave et event\n\t7. Slet et medlem\n\t8. Slet en båd\n\t9. Slet et event\n\t10. Book en båd\n\t11. Tilmelde sig til et event\n\t12. Send båd til reparation\n\t13. Slet en booking\n\tQ. Afslut\n\nIndtast valg:";
 
 
         private BoatRepository _boatRepository = new BoatRepository();
@@ -55,6 +55,10 @@ namespace ConsoleMenu.Menu
                     case "3":
                         Console.WriteLine("Valg 3");
                         _eventRepository.PrintAllEvent();
+                        Console.WriteLine();
+                        Console.WriteLine("----------- Visning af tilmeldte medlemmer ------------");
+                        _registrationRepository.PrintAll();
+                        Console.WriteLine("-------------------------------------------------------");
                         Console.ReadLine();
                         break;
                     case "4":
