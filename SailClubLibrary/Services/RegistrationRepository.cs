@@ -61,5 +61,19 @@ namespace SailClubLibrary.Services
                 Console.WriteLine(r.ToString());
             }
         }
+
+        public int AntalDeltagereTilEvent(int number)
+        {
+            int AntalTilevent = 0;
+            foreach (Registration evt in _registrations)
+            {
+                if (evt.Nr == number)
+                {
+                    AntalTilevent = AntalTilevent + 1;
+                }
+            }
+            return AntalTilevent;
+        }
+
     }
 }
